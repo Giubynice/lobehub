@@ -286,7 +286,6 @@ html.desktop[data-window-fullscreen] body {
 
 /* ================= ECOLENS BOTANICAL & NATURE THEME ================= */
 
-/* Nền gradient xanh thiên nhiên kèm họa tiết lá cây vector chìm (Light Mode) */
 html,
 html[data-theme='light'] {
   --lobe-color-bg-layout: transparent !important;
@@ -297,12 +296,11 @@ body {
   background-image:
     radial-gradient(at 12% 18%, rgba(52, 211, 153, 0.28) 0px, transparent 52%),
     radial-gradient(at 88% 82%, rgba(16, 185, 129, 0.24) 0px, transparent 52%),
-    radial-gradient(at 50% 50%, rgba(167, 243, 208, 0.2) 0px, transparent 70%),
-    url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-width='1.3' stroke-opacity='0.14'%3E%3Cpath d='M22 64 C22 40, 48 24, 68 24 C68 44, 52 64, 22 64 Z'/%3E%3Cpath d='M22 64 L56 34'/%3E%3Cpath d='M36 52 L44 54'/%3E%3Cpath d='M45 43 L44 35'/%3E%3Cpath d='M74 82 C62 75, 57 61, 62 49 C74 54, 81 68, 74 82 Z'/%3E%3Cpath d='M74 82 L65 57'/%3E%3C/g%3E%3C/svg%3E") !important;
+    radial-gradient(at 50% 50%, rgba(167, 243, 208, 0.22) 0px, transparent 70%),
+    url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nOTYnIGhlaWdodD0nOTYnIHZpZXdCb3g9JzAgMCA5NiA5NicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyMwNTk2NjknIHN0cm9rZS13aWR0aD0nMS4zJyBzdHJva2Utb3BhY2l0eT0nMC4xNCc+PHBhdGggZD0nTTIyIDY0IEMyMiA0MCwgNDggMjQsIDY4IDI0IEM2OCA0NCwgNTIgNjQsIDIyIDY0IFonLz48cGF0aCBkPSdNMjIgNjQgTDU2IDM0Jy8+PHBhdGggZD0nTTM2IDUyIEw0NCA1NCcvPjxwYXRoIGQ9J000NSA0MyBMNDQgMzUnLz48cGF0aCBkPSdNNzQgODIgQzYyIDc1LCA1NyA2MSwgNjIgNDkgQzc0IDU0LCA4MSA2OCwgNzQgODIgWicvPjxwYXRoIGQ9J003NCA4MiBMNjUgNTcnLz48L2c+PC9zdmc+") !important;
   background-attachment: fixed !important;
 }
 
-/* Chế độ tối (Dark Mode): Rừng đêm xanh thẫm kèm gân lá phát sáng dịu */
 html[data-theme='dark'] {
   --lobe-color-bg-layout: transparent !important;
 }
@@ -310,4 +308,33 @@ html[data-theme='dark'] {
 html[data-theme='dark'] body {
   background-color: #031912 !important;
   background-image:
-    radial-gradient
+    radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.22) 0px, transparent 55%),
+    radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.24) 0px, transparent 55%),
+    url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nOTYnIGhlaWdodD0nOTYnIHZpZXdCb3g9JzAgMCA5NiA5NicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyMzNGQzOTknIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2Utb3BhY2l0eT0nMC4xJz48cGF0aCBkPSdNMjIgNjQgQzYyIDQwLCA0OCAyNCwgNjggMjQgQzY4IDQ0LCA1MiA2NCwgMjIgNjQgWicvPjxwYXRoIGQ9J00yMiA2NCBMNTYgMzQnLz48cGF0aCBkPSdNMzYgNTIgTDQ0IDU0Jy8+PHBhdGggZD0nTTQ1IDQzIEw0NCAzNScvPjxwYXRoIGQ9J003NCA4MiBDNjIgNzUsIDU3IDYxLCA2MiA0OSBDNzQgNTQsIDgxIDY4LCA3NCA4MiBaJy8+PHBhdGggZD0nTTc0IDgyIEw2NSA1NycvPjwvZz48L3N2Zz4=") !important;
+  background-attachment: fixed !important;
+}
+
+#__next,
+#root,
+.ant-layout,
+.ant-layout-content {
+  background: transparent !important;
+}
+
+.ant-layout-sider,
+aside {
+  background: rgba(240, 253, 244, 0.68) !important;
+  backdrop-filter: blur(14px) !important;
+  border-right: 1px solid rgba(16, 185, 129, 0.22) !important;
+}
+
+html[data-theme='dark'] .ant-layout-sider,
+html[data-theme='dark'] aside {
+  background: rgba(5, 32, 23, 0.72) !important;
+  border-right: 1px solid rgba(52, 211, 153, 0.16) !important;
+}
+
+[class*='ChatInput'],
+[class*='editor'] {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
