@@ -1,26 +1,30 @@
-// oxlint-disable-next-line stylex-migration/no-emotion-styles -- BrandLoading renders its svg without a slot
+// oxlint-disable-next-line stylex-migration/no-emotion-styles -- custom EcoLens loading screen
 import { createStaticStyles } from '@lobehub/ui';
-import { BrandLoading, LobeHubText } from '@lobehub/ui/brand';
 import * as stylex from '@stylexjs/stylex';
-
-import { isCustomBranding } from '@/const/version';
-
-import CircleLoading from '../CircleLoading';
 
 const fallback = createStaticStyles(({ css }) => ({
   brand: css`
     display: flex;
-    gap: 12px;
+    flex-direction: column;
+    gap: 14px;
     align-items: center;
 
-    color: var(--brand-text-color);
+    color: #059669;
 
-    opacity: 0.6;
-
-    .lobe-brand-loading {
-      display: block;
-      color: inherit;
+    [data-theme='dark'] & {
+      color: #34d399;
     }
+  `,
+  brandRow: css`
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  `,
+  brandTitle: css`
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: inherit;
   `,
   container: css`
     --brand-text-color: var(--colorText, #1f1f1f);
@@ -73,6 +77,17 @@ const fallback = createStaticStyles(({ css }) => ({
       color: var(--brand-text-color);
     }
   `,
+  logo: css`
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: contain;
+  `,
+  subText: css`
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brand-muted-color);
+  `,
 }));
 
 const stylesAtomic = stylex.create({
@@ -91,19 +106,16 @@ interface BrandTextLoadingProps {
 }
 
 const BrandTextLoading = ({ debugId }: BrandTextLoadingProps) => {
-  if (isCustomBranding)
-    return (
-      <div className={fallback.container}>
-        <CircleLoading />
-      </div>
-    );
-
   const showDebug = process.env.NODE_ENV === 'development' && debugId;
 
   return (
     <div className={fallback.container}>
-      <div aria-label="Loading" className={fallback.brand} role="status">
-        <BrandLoading size={40} text={LobeHubText} />
+      <div aria-label="Loading EcoLens" className={fallback.brand} role="status">
+        <div className={fallback.brandRow}>
+          <img alt="EcoLens" className={fallback.logo} src="/ecolens-logo.png" />
+          <span className={fallback.brandTitle}>EcoLens</span>
+        </div>
+        <span className={fallback.subText}>Đang khởi động không gian xanh...</span>
       </div>
       {showDebug && (
         <div {...stylex.props(stylesAtomic['debug'])}>
