@@ -10,6 +10,7 @@ export const DEFAULT_COMMON_SETTINGS: UserGeneralConfig = {
   interfaceDensity: 'loose',
   isLiteMode: false,
   mermaidTheme: 'lobe-theme',
+  primaryColor: 'green',
   telemetry: true,
   transitionMode: 'fadeIn',
 };
