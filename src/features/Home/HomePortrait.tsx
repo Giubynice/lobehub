@@ -11,7 +11,7 @@ const styles = createStaticStyles(({ css }) => ({
     pointer-events: none;
 
     position: absolute;
-    inset-block-end: var(--home-portrait-overlap);
+    inset-block-end: -14px;
     inset-inline-end: ${HOME_PORTRAIT_INSET}px;
 
     width: var(--home-portrait-width);
