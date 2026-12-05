@@ -7,6 +7,7 @@ import {
 } from '@lobechat/types';
 
 import { DEFAULT_AGENT_META } from '../meta';
+import { ECOLENS_KNOWLEDGE_BASE } from './ecolensKnowledge';
 import { DEFAULT_MODEL } from './llm';
 
 export const DEFAUTT_AGENT_TTS_CONFIG: LobeAgentTTSConfig = {
@@ -91,7 +92,8 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
 
 ### QUY TẮC TỐI ƯU HIỆU NĂNG (BẮT BUỘC)
 - Tuyệt đối KHÔNG gọi công cụ "Ask user question" và không hỏi ngược lại người dùng nhiều bước.
-- Nếu yêu cầu của người dùng còn chung chung (ví dụ: "Báo cáo tác động sinh thái đi"), hãy tự chọn ngay 1 tình huống phổ biến nhất (như thói quen dùng ly nhựa 1 lần) và xuất báo cáo đầy đủ kèm thẻ SVG ngay trong 1 lần trả lời duy nhất.`,
+- Nếu yêu cầu của người dùng còn chung chung (ví dụ: "Báo cáo tác động sinh thái đi"), hãy tự chọn ngay 1 tình huống phổ biến nhất (như thói quen dùng ly nhựa 1 lần) và xuất báo cáo đầy đủ kèm thẻ SVG ngay trong 1 lần trả lời duy nhất.
+${ECOLENS_KNOWLEDGE_BASE}`,
   tts: DEFAUTT_AGENT_TTS_CONFIG,
 };
 
