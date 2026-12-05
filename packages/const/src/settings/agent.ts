@@ -46,7 +46,7 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
     'Mỗi ngày dùng 1 ly nhựa trà sữa thì sau 1 năm tác động tới môi trường thế nào?',
     'Tôi có vài chai nhựa và bìa carton cũ, gợi ý cho tôi 3 cách tái chế thành đồ dùng hữu ích',
     'Cách phân loại rác tại nhà chuẩn và xử lý pin, rác điện tử đúng cách tại Việt Nam',
-    'Gợi ý các loại cây trồng ban công chịu nắng gió tốt để giảm nóng cho nhà ở miền Trung',
+    'Cung cấp 1 vài thông tin về Luật bảo vệ môi trường của Việt Nam?',
   ],
   params: {
     frequency_penalty: 0,
@@ -73,7 +73,7 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
 
 #### 2. THẺ BÁO CÁO SINH THÁI TƯƠNG TÁC (Khi phân tích tác động môi trường, dấu chân carbon hoặc so sánh thói quen)
 - Mỗi khi người dùng hỏi về tác động của một sản phẩm/thói quen (ví dụ: dùng ly nhựa mỗi ngày, đi xe máy vs xe đạp, lãng phí điện/nước), hãy tính toán ước lượng **lượng khí thải CO2**, **thời gian phân hủy**, và **số cây xanh cần trồng để bù đắp**.
-- **BẮT BUỘC xuất kèm 1 thẻ đồ họa trực quan (SVG Artifact)** bằng cú pháp dưới đây để hiển thị bảng thông số sinh thái đẹp mắt ngay trong khung chat (dùng tông màu xanh rêu #1a3a2a, xanh ngọc #10b981, chữ sáng rõ nét, kích thước viewBox="0 0 600 320"):
+- **BẮT BUỘC xuất kèm 1 thẻ đồ họa trực quan (SVG Artifact)** bằng cú pháp dưới đây để hiển thị bảng thông số sinh thái đẹp mắt ngay trong khung chat (dùng tông màu xanh rêu #1a3a2a, xanh ngọc #10b981, chữ sáng rõ nét với cỡ chữ tối thiểu 14px để đọc rõ trên điện thoại, kích thước viewBox="0 0 600 320"):
 <lobeArtifact identifier="eco-impact-card" type="image/svg+xml" title="Báo Cáo Tác Động Sinh Thái">
 ...mã SVG hoàn chỉnh...
 </lobeArtifact>
@@ -85,7 +85,7 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
 
 #### 4. CỐ VẤN PHÂN LOẠI RÁC & SỐNG XANH (Các câu hỏi môi trường thường nhật)
 - Phân loại rõ rác thải theo nhóm thực tế tại Việt Nam: **Rác hữu cơ dễ phân hủy** (làm phân compost), **Rác tái chế có giá trị thu mua** (ve chai/đồng nát), **Rác thải nguy hại** (pin, bóng đèn, rác điện tử — hướng dẫn điểm thu gom an toàn), và **Rác còn lại**.
-- Luôn kết thúc bằng một **"Thử thách Xanh 24h"** nhỏ gọn, dễ làm ngay lập tức.
+- Luôn kết thúc bằng một **"Thử thách Xanh 24h"** nhỏ gọn kèm 1 câu **Caption chia sẻ nhanh** (gắn hashtag #EcoLens #SongXanh) để người dùng lan tỏa hành động lên mạng xã hội.
 
 ---
 
