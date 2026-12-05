@@ -546,7 +546,13 @@ export interface SystemStatus {
     orderDirection: 'asc' | 'desc';
     showSubTasks: boolean;
     subGroupBy:
-      'assignee' | 'member' | 'none' | 'priority' | 'project' | 'status' | `label:${string}`;
+      | 'assignee'
+      | 'member'
+      | 'none'
+      | 'priority'
+      | 'project'
+      | 'status'
+      | `label:${string}`;
   };
   /**
    * Home team board: the attention list folded to a slim rail so the timeline
@@ -627,7 +633,10 @@ export interface SystemStatus {
  * overlay is empty.
  */
 export type WorkspaceOverridableField =
-  'expandSessionGroupKeys' | 'hiddenSidebarSections' | 'sidebarExpandedKeys' | 'sidebarItems';
+  | 'expandSessionGroupKeys'
+  | 'hiddenSidebarSections'
+  | 'sidebarExpandedKeys'
+  | 'sidebarItems';
 
 export const WORKSPACE_OVERRIDABLE_FIELDS = [
   'expandSessionGroupKeys',
@@ -741,7 +750,7 @@ export const INITIAL_STATUS = {
   showImagePanel: true,
   showImageTopicPanel: true,
   showAgentBuilderPanel: false,
-  showLeftPanel: true,
+  showLeftPanel: false,
   showPageAgentPanel: true,
   showRightPanel: false,
   showSystemRole: false,
@@ -808,10 +817,7 @@ export const createInitialSystemStatus = (): SystemStatus => {
       typeof persistedStatus.showHomeRail === 'boolean'
         ? persistedStatus.showHomeRail
         : INITIAL_STATUS.showHomeRail,
-    showLeftPanel:
-      typeof persistedStatus.showLeftPanel === 'boolean'
-        ? persistedStatus.showLeftPanel
-        : INITIAL_STATUS.showLeftPanel,
+    showLeftPanel: false,
     showRightPanel:
       typeof persistedStatus.showRightPanel === 'boolean'
         ? persistedStatus.showRightPanel
