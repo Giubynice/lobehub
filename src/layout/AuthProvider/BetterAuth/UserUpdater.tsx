@@ -12,9 +12,8 @@ import { useUserStore } from '@/store/user';
 import { readUserDisplaySnapshot, userFromDisplaySnapshot } from '@/store/user/displaySnapshot';
 import { type LobeUser } from '@/types/user';
 
-/**
-- Sync Better-Auth session state to Zustand store
- */
+const MANUAL_SIGNIN_FLAG = 'ecolens_redirect_signin';
+
 const UserUpdater = memo(({ children }: PropsWithChildren) => {
   const { data: session, isPending, isRefetching, error, refetch } = useSession();
   const { t } = useTranslation(['auth', 'common']);
@@ -23,13 +22,11 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
   const [isSigningInAnonymously, setIsSigningInAnonymously] = useState(false);
   const anonymousAttemptedRef = useRef(false);
   const appPainted = useAppPainted();
-  /** Background session failures must not block an identity that already resolved. */
   const isInitialIdentityUnresolved = !useUserStore((state) => state.isLoaded);
   const status = error?.status;
   const retryable = !!error && (!status || status >= 500 || status === 408 || status === 429);
   const failed =
     isInitialIdentityUnresolved && !!error && status !== 401 && (!retryable || retryAttempt >= 3);
-  /** A confirmed sign-out still needs a painted destination after recovery removed the splash. */
   const showRecovery =
     failed ||
     (recoveryVisible && ((!!error && status !== 401) || isPending || isRefetching || !appPainted));
@@ -37,7 +34,6 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
   useLayoutEffect(() => {
     if (showRecovery) {
       setRecoveryVisible(true);
-      /** Reveal recovery without claiming the application underneath has painted. */
       removeStaticLoadingScreen();
     } else {
       setRecoveryVisible(false);
@@ -53,6 +49,13 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     if (betterAuthUser) return;
     if (anonymousAttemptedRef.current) return;
 
+    // If the user explicitly clicked Sign In from a guest session, send them to /signin
+    if (typeof window !== 'undefined' && sessionStorage.getItem(MANUAL_SIGNIN_FLAG)) {
+      sessionStorage.removeItem(MANUAL_SIGNIN_FLAG);
+      window.location.href = '/signin';
+      return;
+    }
+
     anonymousAttemptedRef.current = true;
     setIsSigningInAnonymously(true);
 
@@ -62,7 +65,6 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     });
   }, [betterAuthUser, error, isPending, isRefetching, isSigningInAnonymously, refetch]);
 
-  /** A failed session check is not evidence of sign-out. Retry transient failures. */
   useEffect(() => {
     if (isPending || isRefetching) return;
     if (!error) {
@@ -87,7 +89,6 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     if (betterAuthUser && !error) {
       useUserStore.setState((state) => {
         const baseUser = state.user?.id === betterAuthUser.id ? state.user : undefined;
-        /** Restore display-only data after the session has identified its owner. */
         const snapshot = baseUser ? undefined : readUserDisplaySnapshot(betterAuthUser.id);
         return {
           isLoaded: true,
@@ -96,11 +97,11 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
           ...(snapshot?.settings && { settings: snapshot.settings }),
           user: userFromDisplaySnapshot(snapshot, {
             ...baseUser,
-            // Preserve avatar from settings, don't override with auth provider value
             avatar: baseUser?.avatar ?? snapshot?.avatar ?? '',
             email: betterAuthUser.email,
             fullName: betterAuthUser.name,
             id: betterAuthUser.id,
+            isAnonymous: (betterAuthUser as { isAnonymous?: boolean }).isAnonymous ?? false,
             username: betterAuthUser.username,
           } as LobeUser),
         };
@@ -108,7 +109,6 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
       return;
     }
 
-    // Clear user data when session becomes unavailable
     useUserStore.setState({
       isLoaded: true,
       isSignedIn: false,
@@ -117,7 +117,6 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     });
   }, [betterAuthUser, error, isPending, isRefetching, isSigningInAnonymously]);
 
-  /** Keep auth unresolved on transport failures; show recovery instead of a guest page. */
   return (
     <>
       <div inert={showRecovery} style={{ display: 'contents' }}>
