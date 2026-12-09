@@ -29,6 +29,7 @@ export const users = pgTable(
 
     // Required by better-auth
     emailVerified: boolean('email_verified').default(false).notNull(),
+    isAnonymous: boolean('is_anonymous').default(false),
     // Required by nextauth, all null allowed
     emailVerifiedAt: timestamptz('email_verified_at'),
 
@@ -54,8 +55,8 @@ export const users = pgTable(
     index('users_username_idx').on(table.username),
     index('users_created_at_idx').on(table.createdAt),
     /**
-     * Partial index to speed up admin queries on banned users.
-     * Only rows with banned=true are indexed.
+- Partial index to speed up admin queries on banned users.
+- Only rows with banned=true are indexed.
      */
     index('users_banned_true_created_at_idx')
       .on(table.createdAt)
@@ -84,4 +85,3 @@ export const userSettings = pgTable('user_settings', {
   image: jsonb('image'),
   notification: jsonb('notification'),
 });
-export type UserSettingsItem = typeof userSettings.$inferSelect;
