@@ -8,7 +8,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { verifyPassword as defaultVerifyPassword } from 'better-auth/crypto';
 import { type BetterAuthOptions } from 'better-auth/minimal';
 import { betterAuth } from 'better-auth/minimal';
-import { admin, emailOTP, genericOAuth, magicLink } from 'better-auth/plugins';
+import { admin, anonymous, emailOTP, genericOAuth, magicLink } from 'better-auth/plugins';
 import { type BetterAuthPlugin } from 'better-auth/types';
 import { EnvHttpProxyAgent, setGlobalDispatcher } from 'undici';
 
@@ -79,8 +79,8 @@ if (process.env.NODE_ENV === 'development') {
 const VERIFICATION_LINK_EXPIRES_IN = 3600;
 
 /**
- * Safely extract hostname from APP_URL for passkey rpID.
- * Returns undefined if APP_URL is not set (e.g., in e2e tests).
+- Safely extract hostname from APP_URL for passkey rpID.
+- Returns undefined if APP_URL is not set (e.g., in e2e tests).
  */
 const getPasskeyRpID = (): string | undefined => {
   if (!appEnv.APP_URL) return undefined;
@@ -92,9 +92,9 @@ const getPasskeyRpID = (): string | undefined => {
 };
 
 /**
- * Browsers silently drop a cookie whose `Domain` the current host is not a member of.
- * Applying a production domain on a preview deployment (`*.vercel.app`) or localhost would
- * therefore erase every auth cookie instead of widening it, so fall back to host-only there.
+- Browsers silently drop a cookie whose `Domain` the current host is not a member of.
+- Applying a production domain on a preview deployment (`*.vercel.app`) or localhost would
+- therefore erase every auth cookie instead of widening it, so fall back to host-only there.
  */
 const resolveCookieDomain = (cookieDomain?: string): string | undefined => {
   if (!cookieDomain) return undefined;
@@ -120,8 +120,8 @@ const { socialProviders, genericOAuthProviders } = initBetterAuthSSOProviders();
 
 interface CustomBetterAuthOptions {
   /**
-   * Share auth cookies across every subdomain of this domain (e.g. `.example.com`).
-   * Omit to keep cookies host-only.
+- Share auth cookies across every subdomain of this domain (e.g. `.example.com`).
+- Omit to keep cookies host-only.
    */
   cookieDomain?: string;
   /** Namespace every Better Auth cookie so colocated deployments cannot overwrite each other. */
@@ -222,9 +222,9 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
     }),
     secondaryStorage: createSecondaryStorage(),
     /**
-     * Run user bootstrap for every newly created account (email, magic link, OAuth/social, etc.).
-     * Using Better Auth database hooks ensures we catch social flows that bypass /sign-up/* routes.
-     * Ref: https://www.better-auth.com/docs/reference/options#databasehooks
+- Run user bootstrap for every newly created account (email, magic link, OAuth/social, etc.).
+- Using Better Auth database hooks ensures we catch social flows that bypass /sign-up/* routes.
+- Ref: https://www.better-auth.com/docs/reference/options#databasehooks
      */
     databaseHooks: {
       session: {
@@ -234,8 +234,8 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
               await clearMismatchedOIDCSession(serverDB, session.userId, context);
             } catch (error) {
               /**
-               * OIDC cleanup is a provider-specific recovery guard. Its failure must not prevent
-               * Better Auth from creating the primary application session.
+- OIDC cleanup is a provider-specific recovery guard. Its failure must not prevent
+- Better Auth from creating the primary application session.
                */
               console.error('[Better Auth] Failed to clear a stale OIDC session:', error);
             }
@@ -284,8 +284,8 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       database: {
         joins: true,
         /**
-         * Align Better Auth user IDs with our shared idGenerator for consistency.
-         * Other models use the shared nanoid generator (12 chars) to keep IDs consistent project-wide.
+- Align Better Auth user IDs with our shared idGenerator for consistency.
+- Other models use the shared nanoid generator (12 chars) to keep IDs consistent project-wide.
          */
         generateId: ({ model }) => {
           // Better Auth passes the model name; handle both singular and plural for safety.
@@ -312,6 +312,7 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       emailWhitelist(),
       expo(),
       admin(),
+      anonymous(),
       // Email OTP plugin for mobile verification
       emailOTP({
         expiresIn: OTP_EXPIRES_IN,
