@@ -209,6 +209,21 @@ export function defineConfig() {
   };
 
   const isPublicRoute = createRouteMatcher([
+    // Main guest-accessible SPA routes (anonymous session created on client)
+    '/',
+    '/agent',
+    '/agent(.*)',
+    '/a',
+    '/a/(.*)',
+    '/group',
+    '/group(.*)',
+    '/settings(.*)',
+    '/me',
+    '/me(.*)',
+    '/onboarding',
+    '/onboarding(.*)',
+    '/resource',
+    '/resource(.*)',
     // backend api
     '/api/v1(.*)', // OpenAPI routes should use OpenAPI auth (API Key/OIDC), not BetterAuth session
     '/api/auth(.*)',
@@ -273,66 +288,4 @@ export function defineConfig() {
     // enforces the aggregate's `visibility` (a private aggregate 404s for
     // anyone but the owner / workspace members).
     '/acceptance/(.*)',
-    // messenger verify-im — page itself handles unauth (in-page sign-in CTA)
-    // and the random_id token is the actual capability check; no need for
-    // session-protected access at the middleware layer.
-    '/verify-im',
-  ]);
-
-  const betterAuthMiddleware = async (req: NextRequest) => {
-    logBetterAuth('BetterAuth middleware processing request: %s %s', req.method, req.url);
-
-    const response = defaultMiddleware(req);
-
-    // when enable auth protection, only public route is not protected, others are all protected
-    const isProtected = !isPublicRoute(req);
-
-    logBetterAuth('Route protection status: %s, %s', req.url, isProtected ? 'protected' : 'public');
-
-    // Skip session lookup for public routes to reduce latency
-    if (!isProtected) return response;
-
-    // Get full session with user data (Next.js 15.2.0+ feature)
-    const session = await auth.api.getSession({
-      headers: req.headers,
-    });
-
-    const isLoggedIn = !!session?.user;
-
-    logBetterAuth('BetterAuth session status: %O', {
-      isLoggedIn,
-      userId: session?.user?.id,
-    });
-
-    if (!isLoggedIn) {
-      // If request a protected route, redirect to sign-in page
-      if (isProtected) {
-        logBetterAuth('Request a protected route, redirecting to sign-in page');
-
-        const callbackUrl = `${appEnv.APP_URL}${req.nextUrl.pathname}${req.nextUrl.search}`;
-        const signInUrl = new URL('/signin', appEnv.APP_URL);
-        signInUrl.searchParams.set('callbackUrl', callbackUrl);
-        const hl = req.nextUrl.searchParams.get('hl');
-        if (hl) {
-          signInUrl.searchParams.set('hl', hl);
-          logBetterAuth('Preserving locale to sign-in: hl=%s', hl);
-        }
-        // Preserve marketing attribution (e.g. sign-ups originating from Market)
-        // so it survives the auth detour and reaches the sign-up page.
-        const utmSource = req.nextUrl.searchParams.get('utm_source');
-        if (utmSource) {
-          signInUrl.searchParams.set('utm_source', utmSource);
-          logBetterAuth('Preserving utm_source to sign-in: %s', utmSource);
-        }
-        return Response.redirect(signInUrl);
-      }
-      logBetterAuth('Request a free route but not login, allow visit without auth header');
-    }
-
-    return response;
-  };
-
-  logDefault('Middleware configuration: %O', { enableOIDC: authEnv.ENABLE_OIDC });
-
-  return { middleware: betterAuthMiddleware };
-}
+    // messenger verify-im — page itself handles unauth (in-page sign-in CTA
