@@ -225,7 +225,7 @@ export function defineConfig() {
     '/resource',
     '/resource(.*)',
     // backend api
-    '/api/v1(.*)', // OpenAPI routes should use OpenAPI auth (API Key/OIDC), not BetterAuth session
+    '/api/v1(.*)',
     '/api/auth(.*)',
     '/api/webhooks(.*)',
     '/api/workflows(.*)',
@@ -237,9 +237,7 @@ export function defineConfig() {
     // version
     '/api/version',
     '/api/desktop/(.*)',
-    // Composio OAuth callback — hit via a cross-site redirect from the provider
-    // after Composio-managed auth; only renders a popup-closing page, so it must
-    // not be session-gated.
+    // Composio OAuth callback
     '/api/composio/oauth/callback',
     // better auth
     '/signin',
@@ -248,44 +246,80 @@ export function defineConfig() {
     '/verify-email',
     '/reset-password',
     // oauth
-    // Make only the consent view public (GET page), not other oauth paths
     '/oauth/consent/(.*)',
-    // Custom connector OAuth callback — hit via a cross-site redirect from the
-    // provider, carries its own code+state, so it must not be session-gated.
     '/oauth/connector/callback',
-    // Client ID Metadata Document — fetched by the provider's authorization server.
     '/oauth/connector/client-metadata.json',
     '/oidc/handoff',
     '/oidc/device/auth',
     '/oidc/token',
-    // RFC 7009 / RFC 7662: native clients revoke (sign out) and introspect with
-    // their client_id and token; a session gate sent them to the sign-in page.
     '/oidc/token/revocation',
     '/oidc/token/introspection',
-    // OIDC protocol endpoints a client reads before (or without) any browser
-    // session: discovery and JWKS are public by spec, and userinfo authenticates
-    // with the bearer access token the provider itself checks. Session-gating them
-    // redirects non-browser callers to the sign-in HTML, which is what a
-    // third-party app registered through Settings → OAuth Apps hits first.
     '/oidc/.well-known/openid-configuration',
     '/oidc/jwks',
     '/oidc/me',
-    // The review popup's last page: a code or a refusal for the opener, never a session read.
     '/oidc/acceptance/callback',
-    // Interaction details for the consent/login page — must be reachable
-    // before the user has a session, so it cannot be session-gated.
     '/oidc/interaction/(.*)',
     // market
     '/market-auth-callback',
     // public share pages
     '/share(.*)',
-    // retired standalone report links (/verify/:runId) — they now redirect to
-    // the run's acceptance round, and must stay reachable without a session:
-    // the run id is still the read capability, enforced by the run's own
-    // `visibility` in `verify.getRunAcceptanceRound`.
     '/verify/(.*)',
-    // acceptance decision page — the id is the capability; the tRPC layer
-    // enforces the aggregate's `visibility` (a private aggregate 404s for
-    // anyone but the owner / workspace members).
     '/acceptance/(.*)',
-    // messenger verify-im — page itself handles unauth (in-page sign-in CTA
+    '/verify-im',
+  ]);
+
+  const betterAuthMiddleware = async (req: NextRequest) => {
+    logBetterAuth('BetterAuth middleware processing request: %s %s', req.method, req.url);
+
+    const response = defaultMiddleware(req);
+
+    // when enable auth protection, only public route is not protected, others are all protected
+    const isProtected = !isPublicRoute(req);
+
+    logBetterAuth('Route protection status: %s, %s', req.url, isProtected ? 'protected' : 'public');
+
+    // Skip session lookup for public routes to reduce latency
+    if (!isProtected) return response;
+
+    // Get full session with user data (Next.js 15.2.0+ feature)
+    const session = await auth.api.getSession({
+      headers: req.headers,
+    });
+
+    const isLoggedIn = !!session?.user;
+
+    logBetterAuth('BetterAuth session status: %O', {
+      isLoggedIn,
+      userId: session?.user?.id,
+    });
+
+    if (!isLoggedIn) {
+      // If request a protected route, redirect to sign-in page
+      if (isProtected) {
+        logBetterAuth('Request a protected route, redirecting to sign-in page');
+
+        const callbackUrl = `${appEnv.APP_URL}${req.nextUrl.pathname}${req.nextUrl.search}`;
+        const signInUrl = new URL('/signin', appEnv.APP_URL);
+        signInUrl.searchParams.set('callbackUrl', callbackUrl);
+        const hl = req.nextUrl.searchParams.get('hl');
+        if (hl) {
+          signInUrl.searchParams.set('hl', hl);
+          logBetterAuth('Preserving locale to sign-in: hl=%s', hl);
+        }
+        const utmSource = req.nextUrl.searchParams.get('utm_source');
+        if (utmSource) {
+          signInUrl.searchParams.set('utm_source', utmSource);
+          logBetterAuth('Preserving utm_source to sign-in: %s', utmSource);
+        }
+        return Response.redirect(signInUrl);
+      }
+      logBetterAuth('Request a free route but not login, allow visit without auth header');
+    }
+
+    return response;
+  };
+
+  logDefault('Middleware configuration: %O', { enableOIDC: authEnv.ENABLE_OIDC });
+
+  return { middleware: betterAuthMiddleware };
+}
