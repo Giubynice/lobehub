@@ -1,7 +1,15 @@
 import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
 import { Flexbox, Hotkey, Icon, Tag } from '@lobehub/ui';
-import { BrainCircuit, Cloudy, Download, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
+import {
+  BrainCircuit,
+  Cloudy,
+  Download,
+  HardDriveDownload,
+  LogIn,
+  LogOut,
+  Settings2,
+} from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +21,7 @@ import { OFFICIAL_URL } from '@/const/url';
 import DataImporter from '@/features/DataImporter';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useNavLayout } from '@/hooks/useNavLayout';
+import { signOut } from '@/libs/better-auth/auth-client';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
@@ -47,17 +56,16 @@ export const useMenu = () => {
   const hasNewVersion = useNewVersion();
   const { t } = useTranslation(['common', 'setting', 'auth']);
   const { showCloudPromotion, hideDocs } = useServerConfigStore(featureFlagsSelectors);
-  const [isLogin, isLoginWithAuth] = useUserStore((s) => [
+  const [isLogin, isLoginWithAuth, isAnonymous] = useUserStore((s) => [
     authSelectors.isLogin(s),
     authSelectors.isLoginWithAuth(s),
+    Boolean((s.user as { isAnonymous?: boolean } | undefined)?.isAnonymous) ||
+      s.user?.fullName === 'Anonymous',
   ]);
   const { userPanel } = useNavLayout();
   const businessMenuItems = useBusinessMenuItems(isLogin);
   const navigate = useWorkspaceAwareNavigate();
 
-  // Navigation items navigate from the row's `onClick` instead of wrapping the
-  // label in a link: a link only covers the label text, so clicks on the icon
-  // or the row padding closed the panel without navigating.
   const settings: MenuProps['items'] = [
     {
       extra: isDesktop ? (
@@ -68,8 +76,6 @@ export const useMenu = () => {
       icon: <Icon icon={Settings2} />,
       key: 'setting',
       label: <NewVersionBadge showBadge={hasNewVersion}>{t('userPanel.setting')}</NewVersionBadge>,
-      // Lands on the active space's own settings (a workspace's General, the
-      // personal space's first tab); the sidebar card opens account settings.
       onClick: () => navigate('/settings'),
     },
     ...(userPanel.showMemory
@@ -113,7 +119,6 @@ export const useMenu = () => {
     {
       type: 'divider' as const,
     },
-
     ...(isLogin ? settings : []),
     ...businessMenuItems,
     ...(userPanel.showDataImporter && isLogin
@@ -132,7 +137,6 @@ export const useMenu = () => {
     ...getApp,
   ]
     .filter(Boolean)
-    // Remove consecutive dividers to prevent double divider lines
     .filter((item, index, arr) => {
       if (index === 0) return true;
       const isDivider = (i: any) => i && typeof i === 'object' && i.type === 'divider';
@@ -140,13 +144,28 @@ export const useMenu = () => {
     }) as MenuProps['items'];
 
   const logoutItems: MenuProps['items'] = isLoginWithAuth
-    ? [
-        {
-          icon: <Icon icon={LogOut} />,
-          key: 'logout',
-          label: <span>{t('signout', { ns: 'auth' })}</span>,
-        },
-      ]
+    ? isAnonymous
+      ? [
+          {
+            icon: <Icon icon={LogIn} />,
+            key: 'signin',
+            label: <span>{t('signin', { defaultValue: 'Sign In', ns: 'auth' })}</span>,
+            onClick: async () => {
+              if (typeof window !== 'undefined') {
+                sessionStorage.setItem('ecolens_redirect_signin', '1');
+              }
+              await signOut();
+              window.location.href = '/signin';
+            },
+          },
+        ]
+      : [
+          {
+            icon: <Icon icon={LogOut} />,
+            key: 'logout',
+            label: <span>{t('signout', { ns: 'auth' })}</span>,
+          },
+        ]
     : [];
 
   return { logoutItems, mainItems };
