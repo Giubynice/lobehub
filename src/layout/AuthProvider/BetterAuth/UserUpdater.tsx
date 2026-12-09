@@ -1,11 +1,11 @@
 'use client';
 
 import { Alert, Button, cssVar, Flexbox } from '@lobehub/ui';
-import { memo, type PropsWithChildren, useEffect, useLayoutEffect, useState } from 'react';
+import { memo, type PropsWithChildren, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_PREFERENCE } from '@/const/user';
-import { useSession } from '@/libs/better-auth/auth-client';
+import { signIn, useSession } from '@/libs/better-auth/auth-client';
 import { useAppPainted } from '@/spa/atoms/app';
 import { removeStaticLoadingScreen } from '@/spa/loadingScreen';
 import { useUserStore } from '@/store/user';
@@ -13,13 +13,15 @@ import { readUserDisplaySnapshot, userFromDisplaySnapshot } from '@/store/user/d
 import { type LobeUser } from '@/types/user';
 
 /**
- * Sync Better-Auth session state to Zustand store
+- Sync Better-Auth session state to Zustand store
  */
 const UserUpdater = memo(({ children }: PropsWithChildren) => {
   const { data: session, isPending, isRefetching, error, refetch } = useSession();
   const { t } = useTranslation(['auth', 'common']);
   const [retryAttempt, setRetryAttempt] = useState(0);
   const [recoveryVisible, setRecoveryVisible] = useState(false);
+  const [isSigningInAnonymously, setIsSigningInAnonymously] = useState(false);
+  const anonymousAttemptedRef = useRef(false);
   const appPainted = useAppPainted();
   /** Background session failures must not block an identity that already resolved. */
   const isInitialIdentityUnresolved = !useUserStore((state) => state.isLoaded);
@@ -44,6 +46,22 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
 
   const betterAuthUser = session?.user;
 
+  /** Automatically create an anonymous guest session when no active session exists. */
+  useEffect(() => {
+    if (isPending || isRefetching || isSigningInAnonymously) return;
+    if (error && error.status !== 401) return;
+    if (betterAuthUser) return;
+    if (anonymousAttemptedRef.current) return;
+
+    anonymousAttemptedRef.current = true;
+    setIsSigningInAnonymously(true);
+
+    void signIn.anonymous().finally(() => {
+      setIsSigningInAnonymously(false);
+      void refetch();
+    });
+  }, [betterAuthUser, error, isPending, isRefetching, isSigningInAnonymously, refetch]);
+
   /** A failed session check is not evidence of sign-out. Retry transient failures. */
   useEffect(() => {
     if (isPending || isRefetching) return;
@@ -61,23 +79,10 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     return () => clearTimeout(timer);
   }, [error, isPending, isRefetching, refetch, retryable, retryAttempt]);
 
-  // Sync user data from Better-Auth session to Zustand store.
-  // Better-Auth refetches the session on tab focus (visibilitychange), which
-  // gives us a new `betterAuthUser` reference each time even when the
-  // underlying user is unchanged. We must merge into the existing user rather
-  // than replace it — fields like `interests`, `firstName`, `latestName` are
-  // populated by `useInitUserState` (one-shot SWR) and would otherwise be
-  // wiped on every focus, breaking downstream selectors (e.g. the daily-brief
-  // recommendation SWR key resets to empty interests and refetches). .
-  //
-  // Guard the merge by user id: if the session switches to a different
-  // account (e.g. another tab signed in as a different user, focus refetch
-  // returns the new session here without an intermediate signed-out state),
-  // drop the previous user's profile fields so they don't leak across
-  // accounts. `useInitUserState` is `useOnlyFetchOnceSWR` with a constant
-  // key, so it won't re-fetch profile data for the new user on its own.
   useLayoutEffect(() => {
-    if (isPending || isRefetching || (error && error.status !== 401)) return;
+    if (isPending || isRefetching || isSigningInAnonymously || (error && error.status !== 401)) {
+      return;
+    }
 
     if (betterAuthUser && !error) {
       useUserStore.setState((state) => {
@@ -110,7 +115,7 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
       preference: DEFAULT_PREFERENCE,
       user: undefined,
     });
-  }, [betterAuthUser, error, isPending, isRefetching]);
+  }, [betterAuthUser, error, isPending, isRefetching, isSigningInAnonymously]);
 
   /** Keep auth unresolved on transport failures; show recovery instead of a guest page. */
   return (
