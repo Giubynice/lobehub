@@ -30,7 +30,7 @@ export const DEFAULT_AGENT_CHAT_CONFIG: LobeAgentChatConfig = {
   enableHistoryCount: true,
   enableStaleToolResultTrim: true,
   enableStreaming: true,
-  historyCount: 2,
+  historyCount: 4,
   reasoningBudgetToken: 256,
   searchFCModel: DEFAULT_AGENT_SEARCH_FC_MODEL,
   searchMode: 'off',
