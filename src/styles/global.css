@@ -1,7 +1,7 @@
 /*
- * App-wide base rules, injected once by the SPA's AppTheme. Colours come from the
- * `--lobe-*` theme variables, which carry the same values `useTheme()` returned
- * when this was a runtime `createGlobalStyle`.
+- App-wide base rules, injected once by the SPA's AppTheme. Colours come from the
+- `--lobe-*` theme variables, which carry the same values `useTheme()` returned
+- when this was a runtime `createGlobalStyle`.
  */
 
 /* fix ios input keyboard
@@ -337,4 +337,10 @@ html[data-theme='dark'] aside {
 [class*='ChatInput'],
 [class*='editor'] {
   border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Khôi phục màu chữ trắng cho nút chính (xanh/đỏ) và dấu tích checkbox */
+button,
+[role='checkbox'] {
+  --lobe-color-bg-layout: #ffffff !important;
 }
