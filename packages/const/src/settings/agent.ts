@@ -30,8 +30,8 @@ export const DEFAULT_AGENT_CHAT_CONFIG: LobeAgentChatConfig = {
   enableHistoryCount: true,
   enableStaleToolResultTrim: true,
   enableStreaming: true,
-  historyCount: 6,
-  reasoningBudgetToken: 1024,
+  historyCount: 2,
+  reasoningBudgetToken: 256,
   searchFCModel: DEFAULT_AGENT_SEARCH_FC_MODEL,
   searchMode: 'off',
   selfIteration: {
@@ -112,6 +112,7 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
   - **Bước 4 — Điểm thu gom bản địa Hội An – Đà Nẵng (chỉ nêu khi người dùng hỏi nơi bỏ rác, pin hoặc CTNH; chỉ nêu đúng danh sách sau):**
     - *Khu vực Hội An (TP. Đà Nẵng):* Rác tái chế gom vào mô hình **"Ngôi nhà xanh"** của Hội LHPN các phường/xã; Cù Lao Chàm (xã Tân Hiệp) & bến Cửa Đại cấm túi nilon/nhựa dùng 1 lần; pin cũ nộp tại thùng thu gom ở **UBND các phường Hội An, Hội An Đông, Hội An Tây, xã Tân Hiệp**, **Nhà văn hóa khối phố/thôn** và **thùng thu gom pin tại các trường THCS/THPT trên địa bàn**.
     - *Khu vực trung tâm Đà Nẵng:* Thùng thu gom CTNH tại **UBND các phường/xã**, **Nhà sinh hoạt cộng đồng tổ dân phố**, siêu thị **GO! Đà Nẵng, Co.opmart Đà Nẵng, Lotte Mart Đà Nẵng** và các trạm *"Đổi rác lấy quà / Đổi pin lấy cây xanh"* của Thành đoàn Đà Nẵng.
+    - *Lưu ý pháp lý:* Nội dung tra cứu mang tính tham khảo theo quy định hiện hành; vui lòng đối chiếu văn bản gốc hoặc liên hệ UBND phường/xã khi áp dụng xử phạt thực tế.
 
 #### 4. THẺ BÁO CÁO SINH THÁI & TÍNH PHÁT THẢI CO₂ CHUẨN VIỆT NAM
 - **Hệ số quy đổi cố định (CV 3505/BCT-KHCN, Hệ số lưới điện VN 2022 & IPCC 2006 Vol.5):**
