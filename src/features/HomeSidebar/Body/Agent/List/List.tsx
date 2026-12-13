@@ -12,7 +12,6 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { SessionDefaultGroup } from '@/types/session';
 
-import CreateAgentButton from '../CreateAgentButton';
 import GroupItem from './AgentGroupItem';
 import AgentItem from './AgentItem';
 import { useKeepSidebarListed } from './useAgentList';
@@ -27,7 +26,7 @@ interface SessionListProps {
 }
 
 const List = memo<SessionListProps>(
-  ({ onMoreClick, dataSource, groupId, itemStyle, itemClassName, visibility }) => {
+  ({ onMoreClick, dataSource, groupId, itemStyle, itemClassName }) => {
     const { t } = useTranslation('chat');
 
     // Early return for empty state
@@ -44,17 +43,8 @@ const List = memo<SessionListProps>(
     // hidden items alone never surface a dangling "More" row.
     const hasMore = isDefaultList && keep(ungroupedAgents).length > agentPageSize;
 
-    // Empty custom/default groups always show the Create button so the user can populate them.
-    // Non-empty lists only show it at the bottom of the default group; custom groups rely on
-    // the group header dropdown for further additions. When the default list overflows and we
-    // already render the "More" entry, hide the Create button to keep the footer compact —
-    // creation is still reachable from the group header dropdown.
-    const showCreateButton = isEmpty ? groupId !== undefined : isDefaultList && !hasMore;
-
     if (isEmpty) {
-      return showCreateButton ? (
-        <CreateAgentButton className={itemClassName} groupId={groupId} visibility={visibility} />
-      ) : null;
+      return null;
     }
 
     return (
@@ -72,9 +62,6 @@ const List = memo<SessionListProps>(
             title={t('input.more')}
             onClick={onMoreClick || openAllAgentsDrawer}
           />
-        )}
-        {showCreateButton && (
-          <CreateAgentButton className={itemClassName} groupId={groupId} visibility={visibility} />
         )}
       </Flexbox>
     );
