@@ -2,7 +2,7 @@
 
 import { Flexbox } from '@lobehub/ui';
 import { BotPromptIcon } from '@lobehub/ui/icons';
-import { DnaIcon, ListTodoIcon, MessageSquarePlusIcon, SearchIcon } from 'lucide-react';
+import { DnaIcon, MessageSquarePlusIcon, SearchIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
@@ -34,14 +34,8 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
   const params = useActiveRouteParams();
   const agentId = params.aid;
   const { pathname } = useActiveLocation();
-  // The profile entry owns a group of sub-views — profile / channels /
-  // statistics / share. On mobile they stay switched by a Segmented while this
-  // list remains in the drawer, so every one of them keeps this entry lit.
-  // 下钻页 /self-evolving/:domainId 也算在这个入口下，否则点进去侧边栏就失焦了
   const isSelfLearningActive = pathname.includes('/self-evolving');
   const isProfileActive = isAgentProfileRoute(pathname) && !isSelfLearningActive;
-  const isGoalsActive = pathname.endsWith('/goals') || pathname.includes('/goal/');
-  const isTasksActive = pathname.endsWith('/tasks') || pathname.includes('/task/');
   const router = useQueryRoute();
   const { allowed: canCreateTopic } = usePermission('create_content');
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
@@ -49,16 +43,11 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
   const [openNewTopicOrSaveTopic] = useChatStore((s) => [s.openNewTopicOrSaveTopic]);
   const isNewTopicSendInFlight = useChatStore(topicSelectors.isNewTopicSendInFlight);
   const { enabled: enableSelfLearning } = useSelfLearningSurface();
-  // Self-evolving lives in the profile group; it stays here only where that group
-  // cannot reach it: members with no profile entry, and the mobile Segmented.
   const showSelfLearningEntry = enableSelfLearning && (!showProfile || isMobileSurface());
 
   const { mutate } = useActionSWR(topicActionKeys.openNewOrSave(), openNewTopicOrSaveTopic);
   const handleNewTopic = () => {
     if (!canCreateTopic || isNewTopicSendInFlight) return;
-    // Always navigate to the bare agent chat URL — drops any sub-route
-    // (/profile, /channel, /page, /cron/:cronId, …) and any `:topicId`
-    // segment so the new topic isn't conflated with the previous URL.
     if (agentId) {
       router.push(urlJoin('/agent', agentId));
     }
@@ -73,7 +62,6 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
         title={tTopic('actions.addNewTopic')}
         onClick={handleNewTopic}
       />
-      {/* The macOS app opens search from the header instead. */}
       {!isMacDesktop && (
         <NavItem
           icon={SearchIcon}
@@ -100,15 +88,6 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
           }}
         />
       )}
-      <NavItem
-        active={isTasksActive || isGoalsActive}
-        icon={ListTodoIcon}
-        title={t('tab.goalsAndTasks')}
-        onClick={() => {
-          switchTopic(null, { skipRefreshMessage: true });
-          router.push(urlJoin('/agent', agentId!, 'tasks'));
-        }}
-      />
     </Flexbox>
   );
 };
