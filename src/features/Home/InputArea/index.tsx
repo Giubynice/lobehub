@@ -7,18 +7,13 @@ import { useHomeDailyBrief } from '@/hooks/useHomeDailyBrief';
 import { useInitAgentConfig } from '@/hooks/useInitAgentConfig';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
-import { useGlobalStore } from '@/store/global';
-import { systemStatusSelectors } from '@/store/global/selectors';
 import { useDensity } from '@/styles/density';
 
-import { HOME_NEW_MODELS_BANNER_ID, NewModelShortcuts } from '../NewModelShortcuts';
 import type { HomeMode } from '../types';
 import { HOME_INPUT_METRICS, HOME_UPLOAD_CONTEXT_KEY } from './constants';
 import { EditorSlot } from './EditorSlot';
 import { stripMarkdownLinks } from './hintFormat';
-import { InputBannerQueue, InputBannerSegment } from './InputBanner';
 import InputDragUpload from './InputDragUpload';
-import MessengerBanner, { MESSENGER_BANNER_ID } from './MessengerBanner';
 import { useSend } from './useSend';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -45,32 +40,18 @@ const InputArea = ({
   mode,
   onInputValueChange,
   onModeChange,
-  showNewModelShortcuts,
 }: InputAreaProps) => {
   const { t } = useTranslation('home');
   const { density } = useDensity();
   const { agentId, contextSelectionKey, loading, send } = useSend(mode);
-  // Mount the config sync so `internal_refreshAgentConfig`'s revalidation has
-  // a listener after toggleFile / toggleKnowledgeBase — otherwise the Library
-  // submenu doesn't reflect server-side toggles. Pass `agentId` explicitly so
-  // AgentSelect switches refetch too.
+
   useInitAgentConfig(agentId);
-  // Use the "config absent from agentMap" loading shape (same as Memory /
-  // Search / History) instead of SWR's `isLoading`, which would flash on
-  // every mount-time revalidation even when inbox data is already cached.
+
   const isAgentConfigLoading = useAgentStore((s) =>
     agentByIdSelectors.isAgentConfigLoadingById(agentId ?? '')(s),
   );
-  // Wait for the persisted status to hydrate so users who already dismissed
-  // the banner never see it flash on mount.
-  const isStatusInit = useGlobalStore(systemStatusSelectors.isStatusInit);
   const chatInputRef = useRef<HTMLDivElement>(null);
 
-  const showInputBanners = mode === 'chat' && isStatusInit;
-
-  // Get agent's model info for vision support check. Falls back to an empty
-  // id while the agent id resolves; the selectors return DEFAULT_MODEL /
-  // DEFAULT_PROVIDER for unknown ids.
   const resolvedAgentId = agentId ?? '';
   const model = useAgentStore((s) => agentByIdSelectors.getAgentModelById(resolvedAgentId)(s));
   const provider = useAgentStore((s) =>
@@ -118,18 +99,6 @@ const InputArea = ({
         >
           {editorSlot}
         </InputDragUpload>
-        {showInputBanners && (
-          <InputBannerQueue>
-            {showNewModelShortcuts && (
-              <InputBannerSegment dismissId={HOME_NEW_MODELS_BANNER_ID}>
-                <NewModelShortcuts />
-              </InputBannerSegment>
-            )}
-            <InputBannerSegment dismissId={MESSENGER_BANNER_ID}>
-              <MessengerBanner />
-            </InputBannerSegment>
-          </InputBannerQueue>
-        )}
       </Flexbox>
     </Flexbox>
   );
