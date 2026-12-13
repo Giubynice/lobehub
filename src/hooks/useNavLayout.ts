@@ -92,6 +92,7 @@ export const useNavLayout = (): NavLayout => {
           url: '/dashboard',
         },
         {
+          hidden: true,
           icon: getRouteById('resource')!.icon,
           key: SidebarTabKey.Resource,
           title: t('tab.resource'),
@@ -105,6 +106,7 @@ export const useNavLayout = (): NavLayout => {
     () =>
       [
         {
+          hidden: true,
           icon: getRouteById('image')!.icon,
           key: SidebarTabKey.Image,
           title: t('tab.generation'),
@@ -114,6 +116,7 @@ export const useNavLayout = (): NavLayout => {
         // so with the market off the entry opens straight on the installed skills.
         {
           activeTab: MARKETPLACE_SEGMENT,
+          hidden: true,
           icon: getRouteById('community')!.icon,
           key: SidebarTabKey.Community,
           title: t('tab.marketplace'),
