@@ -1,19 +1,9 @@
-import { SOCIAL_URL } from '@lobechat/business-const';
-import { DiscordIcon, GithubIcon } from '@lobehub/ui/icons';
 import { Command } from 'cmdk';
-import {
-  Bot,
-  FeatherIcon,
-  MessageSquarePlusIcon,
-  Monitor,
-  Star,
-} from 'lucide-react';
+import { Bot, MessageSquarePlusIcon, Monitor } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { openFeedbackModal } from '@/components/FeedbackModal';
 import { getNavigableRoutes, getRouteById } from '@/config/routes';
-import { FEEDBACK } from '@/const/url';
 import { useHomeDashboardFeature } from '@/features/Dashboard/hooks/useDashboardFeature';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
@@ -24,10 +14,16 @@ import { CommandItem } from './components';
 import ContextCommands from './ContextCommands';
 import { useCommandMenu } from './useCommandMenu';
 
-const HIDDEN_NAV_ROUTE_IDS = new Set(['community', 'image', 'resource', 'page', 'tasks']);
+const HIDDEN_NAV_ROUTE_IDS = new Set([
+  'community',
+  'image',
+  'page',
+  'resource',
+  'tasks',
+]);
 
 const MainMenu = memo(() => {
-  const { pathname, menuContext, setPages, pages, onClose } = useCommandMenuContext();
+  const { pathname, menuContext, setPages, pages } = useCommandMenuContext();
   const { t } = useTranslation('common');
   const { allowed: canCreate } = usePermission('create_content');
   const { enabled: dashboardEnabled } = useHomeDashboardFeature();
@@ -37,7 +33,6 @@ const MainMenu = memo(() => {
     handleCreateSession,
     handleCreateTopic,
     handleNavigate,
-    handleExternalLink,
     handleCreateAgentTeam,
   } = useCommandMenu();
 
@@ -129,44 +124,6 @@ const MainMenu = memo(() => {
               )
             );
           })}
-      </Command.Group>
-
-      <Command.Group heading={t('cmdk.about')}>
-        <CommandItem
-          icon={<FeatherIcon />}
-          keywords={t('cmdk.keywords.contactUs').split(' ')}
-          value="contact-via-email"
-          onSelect={() => {
-            onClose();
-            openFeedbackModal();
-          }}
-        >
-          {t('cmdk.contactUs')}
-        </CommandItem>
-        <CommandItem
-          icon={<GithubIcon />}
-          keywords={t('cmdk.keywords.submitIssue').split(' ')}
-          value="submit-issue"
-          onSelect={() => handleExternalLink(FEEDBACK)}
-        >
-          {t('cmdk.submitIssue')}
-        </CommandItem>
-        <CommandItem
-          icon={<Star />}
-          keywords={t('cmdk.keywords.starGitHub').split(' ')}
-          value="star-github"
-          onSelect={() => handleExternalLink(SOCIAL_URL.github)}
-        >
-          {t('cmdk.starOnGitHub')}
-        </CommandItem>
-        <CommandItem
-          icon={<DiscordIcon />}
-          keywords={t('cmdk.keywords.discord').split(' ')}
-          value="discord"
-          onSelect={() => handleExternalLink(SOCIAL_URL.discord)}
-        >
-          {t('cmdk.communitySupport')}
-        </CommandItem>
       </Command.Group>
     </>
   );
