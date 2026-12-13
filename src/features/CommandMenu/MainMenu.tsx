@@ -4,9 +4,6 @@ import { Command } from 'cmdk';
 import {
   Bot,
   FeatherIcon,
-  FilePen,
-  LibraryBig,
-  ListTodo,
   MessageSquarePlusIcon,
   Monitor,
   Star,
@@ -27,22 +24,18 @@ import { CommandItem } from './components';
 import ContextCommands from './ContextCommands';
 import { useCommandMenu } from './useCommandMenu';
 
+const HIDDEN_NAV_ROUTE_IDS = new Set(['community', 'image', 'resource', 'page', 'tasks']);
+
 const MainMenu = memo(() => {
   const { pathname, menuContext, setPages, pages, onClose } = useCommandMenuContext();
   const { t } = useTranslation('common');
   const { allowed: canCreate } = usePermission('create_content');
   const { enabled: dashboardEnabled } = useHomeDashboardFeature();
-  // While the first send from the new-topic view is still creating the real
-  // topic, openNewTopicOrSaveTopic is a no-op — disable the command instead of
-  // letting it close the palette as a false success (same as the sidebar entry).
   const isNewTopicSendInFlight = useChatStore(topicSelectors.isNewTopicSendInFlight);
 
   const {
     handleCreateSession,
     handleCreateTopic,
-    handleCreateLibrary,
-    handleCreatePage,
-    handleCreateTask,
     handleNavigate,
     handleExternalLink,
     handleCreateAgentTeam,
@@ -85,35 +78,6 @@ const MainMenu = memo(() => {
           </CommandItem>
         )}
 
-        <CommandItem
-          disabled={!canCreate}
-          icon={<FilePen />}
-          value="create new page"
-          onSelect={handleCreatePage}
-        >
-          {t('cmdk.newPage')}
-        </CommandItem>
-
-        <CommandItem
-          disabled={!canCreate}
-          icon={<ListTodo />}
-          keywords={[t('cmdk.newTask')]}
-          value="create new task"
-          onSelect={handleCreateTask}
-        >
-          {t('cmdk.newTask')}
-        </CommandItem>
-
-        <CommandItem
-          disabled={!canCreate}
-          icon={<LibraryBig />}
-          unpinned={menuContext !== 'resource'}
-          value="create new library"
-          onSelect={handleCreateLibrary}
-        >
-          {t('cmdk.newLibrary')}
-        </CommandItem>
-
         {menuContext !== 'settings' &&
           (() => {
             const settingsRoute = getRouteById('settings');
@@ -144,7 +108,7 @@ const MainMenu = memo(() => {
 
       <Command.Group heading={t('cmdk.navigate')}>
         {getNavigableRoutes()
-          // The home dashboard is personal-only and behind the `dashboard` flag.
+          .filter((route) => !HIDDEN_NAV_ROUTE_IDS.has(route.id))
           .filter((route) => route.id !== 'dashboard' || dashboardEnabled)
           .map((route) => {
             const RouteIcon = route.icon;
@@ -173,10 +137,6 @@ const MainMenu = memo(() => {
           keywords={t('cmdk.keywords.contactUs').split(' ')}
           value="contact-via-email"
           onSelect={() => {
-            // Close the palette through the context handler (which runs the exit
-            // animation and clears the local `isVisible` state) before opening the
-            // modal. `openFeedbackModal` only flips the store flag, which alone
-            // doesn't unmount the palette — so without this it stays on screen.
             onClose();
             openFeedbackModal();
           }}
