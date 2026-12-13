@@ -67,8 +67,9 @@ export const useNavLayout = (): NavLayout => {
           url: '/',
         },
         {
-          icon: getRouteById('tasks')!.icon,
           additionalActiveTabs: ['goals', 'goal', 'task'],
+          hidden: true,
+          icon: getRouteById('tasks')!.icon,
           key: SidebarTabKey.Tasks,
           title: t('tab.goalsAndTasks', { ns: 'chat' }),
           url: '/tasks',
