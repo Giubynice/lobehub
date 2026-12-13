@@ -17,6 +17,7 @@ import { useCommandMenu } from './useCommandMenu';
 const HIDDEN_NAV_ROUTE_IDS = new Set([
   'community',
   'image',
+  'memory',
   'page',
   'resource',
   'tasks',
