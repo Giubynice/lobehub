@@ -1,7 +1,7 @@
 /*
-- App-wide base rules, injected once by the SPA's AppTheme. Colours come from the
-- `--lobe-*` theme variables, which carry the same values `useTheme()` returned
-- when this was a runtime `createGlobalStyle`.
+ * App-wide base rules, injected once by the SPA's AppTheme. Colours come from the
+ * `--lobe-*` theme variables, which carry the same values `useTheme()` returned
+ * when this was a runtime `createGlobalStyle`.
  */
 
 /* fix ios input keyboard
@@ -312,6 +312,21 @@ html[data-theme='dark'] body {
     radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.24) 0px, transparent 55%),
     url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nOTYnIGhlaWdodD0nOTYnIHZpZXdCb3g9JzAgMCA5NiA5NicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyMzNGQzOTknIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2Utb3BhY2l0eT0nMC4xJz48cGF0aCBkPSdNMjIgNjQgQzYyIDQwLCA0OCAyNCwgNjggMjQgQzY4IDQ0LCA1MiA2NCwgMjIgNjQgWicvPjxwYXRoIGQ9J00yMiA2NCBMNTYgMzQnLz48cGF0aCBkPSdNMzYgNTIgTDQ0IDU0Jy8+PHBhdGggZD0nTTQ1IDQzIEw0NCAzNScvPjxwYXRoIGQ9J003NCA4MiBDNjIgNzUsIDU3IDYxLCA2MiA0OSBDNzQgNTQsIDgxIDY4LCA3NCA4MiBaJy8+PHBhdGggZD0nTTc0IDgyIEw2NSA1NycvPjwvZz48L3N2Zz4=") !important;
   background-attachment: fixed !important;
+}
+
+/* Ảnh nền trang chủ EcoLens (dark mode) - đặt ảnh tại public/eco-bg.png */
+html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) {
+  background-color: #031912 !important;
+  background-image: url('/eco-bg.png') !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+html[data-theme='dark'] main:has([data-testid='home-main']),
+html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) > .lobe-scroll-area__content,
+html[data-theme='dark'] [data-testid='home-main'] {
+  background: transparent !important;
 }
 
 #__next,
