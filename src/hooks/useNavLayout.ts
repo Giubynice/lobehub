@@ -1,4 +1,4 @@
-import { HomeIcon, SearchIcon } from 'lucide-react';
+import { ClipboardListIcon, HomeIcon, SearchIcon, TrophyIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -65,6 +65,22 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Home,
           title: t('tab.home'),
           url: '/',
+        },
+        {
+          icon: TrophyIcon,
+          key: 'ecolens-hub',
+          onClick: () => {
+            window.location.assign('/eco-hub.html');
+          },
+          title: 'EcoLens Hub',
+        },
+        {
+          icon: ClipboardListIcon,
+          key: 'ecolens-form',
+          onClick: () => {
+            window.open('https://forms.gle/QgbkNKjDHyDbo2rQ6', '_blank', 'noopener,noreferrer');
+          },
+          title: 'Điền Form-Kiếm XP',
         },
         {
           additionalActiveTabs: ['goals', 'goal', 'task'],
