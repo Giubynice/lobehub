@@ -7,7 +7,9 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { localeOptions } from '@/locales/resources';
+import { useGlobalStore } from '@/store/global';
 import { useUserStore } from '@/store/user';
+import type { LocaleMode } from '@/types/locale';
 
 import LobeMessage from '../components/LobeMessage';
 
@@ -39,6 +41,7 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
       // instead of being stuck with both buttons permanently disabled
       //
       await setSettings({ general: { responseLanguage: value === 'auto' ? '' : value } });
+      useGlobalStore.getState().switchLocale(value as LocaleMode);
       await onNext();
     } catch {
       setHasError(true);
