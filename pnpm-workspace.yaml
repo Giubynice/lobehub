@@ -5,51 +5,51 @@ ignoreWorkspaceRootCheck: true
 enablePrePostScripts: true
 
 publicHoistPattern:
-  - '*@umijs/lint*'
-  - '*changelog*'
-  - '*commitlint*'
-  - '*eslint*'
-  - '*postcss*'
-  - '*prettier*'
-  - '*remark*'
-  - '*semantic-release*'
-  - '*stylelint*'
-  - '@auth/core'
-  - 'pdfjs-dist'
+- '*@umijs/lint*'
+- '*changelog*'
+- '*commitlint*'
+- '*eslint*'
+- '*postcss*'
+- '*prettier*'
+- '*remark*'
+- '*semantic-release*'
+- '*stylelint*'
+- '@auth/core'
+- 'pdfjs-dist'
 
 packages:
-  - packages/**
-  - .
-  - e2e
-  - apps/desktop/src/main
-  - apps/auth
-  - apps/server
-  - apps/share
-  - apps/workbench
+- packages/**
+- .
+- e2e
+- apps/desktop/src/main
+- apps/auth
+- apps/server
+- apps/share
+- apps/workbench
 
 minimumReleaseAgeExclude:
-  - '@auv-js/api-client@0.0.25'
-  - '@auv-js/cli-darwin-arm64@0.0.25'
-  - '@auv-js/cli-darwin-x64@0.0.25'
-  - '@auv-js/cli-linux-arm64-gnu@0.0.25'
-  - '@auv-js/cli-linux-x64-gnu@0.0.25'
-  - '@auv-js/cli-win32-x64-msvc@0.0.25'
-  - '@auv-js/cli@0.0.25'
-  - '@auv-js/sdk@0.0.25'
-  - '@lobehub/*'
-  - virtua@0.53.5
-  - local-replica
-  - '@better-auth/core@1.7.16'
-  - '@better-auth/drizzle-adapter@1.7.16'
-  - '@better-auth/expo@1.7.16'
-  - '@better-auth/kysely-adapter@1.7.16'
-  - '@better-auth/memory-adapter@1.7.16'
-  - '@better-auth/mongo-adapter@1.7.16'
-  - '@better-auth/passkey@1.7.16'
-  - '@better-auth/prisma-adapter@1.7.16'
-  - '@better-auth/telemetry@1.7.16'
-  - better-auth@1.7.16
-  - better-call@1.4.5
+- '@auv-js/api-client@0.0.25'
+- '@auv-js/cli-darwin-arm64@0.0.25'
+- '@auv-js/cli-darwin-x64@0.0.25'
+- '@auv-js/cli-linux-arm64-gnu@0.0.25'
+- '@auv-js/cli-linux-x64-gnu@0.0.25'
+- '@auv-js/cli-win32-x64-msvc@0.0.25'
+- '@auv-js/cli@0.0.25'
+- '@auv-js/sdk@0.0.25'
+- '@lobehub/*'
+- virtua@0.53.5
+- local-replica
+- '@better-auth/core@1.7.16'
+- '@better-auth/drizzle-adapter@1.7.16'
+- '@better-auth/expo@1.7.16'
+- '@better-auth/kysely-adapter@1.7.16'
+- '@better-auth/memory-adapter@1.7.16'
+- '@better-auth/mongo-adapter@1.7.16'
+- '@better-auth/passkey@1.7.16'
+- '@better-auth/prisma-adapter@1.7.16'
+- '@better-auth/telemetry@1.7.16'
+- better-auth@1.7.16
+- better-call@1.4.5
 
 # Build scripts run one at a time. Several peer-variant copies of
 # @lobehub/editor resolve in this workspace and every copy's postinstall
@@ -92,10 +92,13 @@ overrides:
   drizzle-orm: ^0.45.2
   fast-xml-parser: 5.4.2
   lexical: 0.42.0
-  # 2.2 serializes attention by trial and re-render, which takes minutes on a long
-  # paragraph. The CJK extension is written against the 2.2 attention API and keeps it.
-  mdast-util-to-markdown: 2.1.2
-  'mdast-util-to-markdown-cjk-friendly>mdast-util-to-markdown': ^2.2.0
+  # Pin all Markdown attention-API packages to one compatible set so pnpm does not mix 2.1.2 and 2.2.x.
+  mdast-util-to-markdown: 2.2.6
+  mdast-util-gfm-strikethrough: 2.0.1
+  remark-cjk-friendly: 2.3.4
+  remark-cjk-friendly-gfm-strikethrough: 2.3.3
+  mdast-util-to-markdown-cjk-friendly: 1.0.2
+  mdast-util-to-markdown-cjk-friendly-gfm-strikethrough: 1.0.2
   # Keep the coupled core/autolink patches applied without a root lockfile.
   micromark: 4.0.3
   micromark-extension-gfm-autolink-literal: 2.1.0
