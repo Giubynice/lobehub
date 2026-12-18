@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoLens Hub — Bảng xếp hạng &amp; Duyệt minh chứng</title>
+  <style>
+    :root {
+      --bg: #0b1410;
+      --card: #122019;
+      --card-2: #172820;
+      --border: #253d31;
+      --text: #edf7f1;
+      --muted: #9eb8a9;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --gold: #facc15;
+      --silver: #cbd5e1;
+      --bronze: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; margin-bottom: 18px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--text); }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--green); }
+    .btn-primary { background: var(--green); border-color: var(--green); color: #06210f; }
+    .btn-primary:hover { background: var(--green-dark); color: #fff; }
+    .btn-amber { background: #3b2a0a; border-color: var(--amber); color: #fde68a; }
+    .btn-red { background: #3b1214; border-color: var(--red); color: #fecaca; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--green); border-color: var(--green); color: #06210f; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .notice {
+      background: #2f2409; border: 1px solid var(--amber); color: #fef3c7;
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px;
+    }
+    .notice.error { background: #351315; border-color: var(--red); color: #fecaca; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--green); }
+    .progress-wrap { margin-top: 8px; }
+    .progress-bar { height: 12px; background: #0a120e; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); width: 0%; transition: width 0.35s ease; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .table-scroll { overflow-x: auto; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .tier-gold { background: #3a3008; color: var(--gold); border: 1px solid var(--gold); }
+    .tier-silver { background: #1f2937; color: var(--silver); border: 1px solid var(--silver); }
+    .tier-bronze { background: #3b200e; color: var(--bronze); border: 1px solid var(--bronze); }
+    .tier-none { background: #17231d; color: var(--muted); border: 1px solid var(--border); }
+    .st-approved { background: #0d331d; color: #86efac; }
+    .st-pending { background: #382a09; color: #fde68a; }
+    .st-need { background: #36210c; color: #fdba74; }
+    .st-rejected { background: #3b1214; color: #fca5a5; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); cursor: pointer; font-size: 13px;
+    }
+    .filter-btn.active { border-color: var(--green); color: var(--text); background: #173324; }
+    .item-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .item-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .item-meta { font-size: 12px; color: var(--muted); }
+    .item-summary {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-size: 14px; margin: 8px 0; white-space: pre-wrap; word-break: break-word;
+    }
+    .review-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    input[type="text"], input[type="password"] {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 8px; font-size: 14px;
+    }
+    input[type="text"] { flex: 1 1 220px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; right: 16px; bottom: 16px; z-index: 99;
+      background: #143622; border: 1px solid var(--green); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    }
+    .toast.err { background: #3b1214; border-color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>🌱 EcoLens Hub</h1>
+        <p id="updatedAt">Đang kết nối dữ liệu Google Sheets…</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/">← Về EcoLens AI</a>
+        <a class="btn" id="formLink" href="#" target="_blank" rel="noopener noreferrer">Gửi minh chứng (Form)</a>
+        <button class="btn btn-primary" id="refreshBtn" type="button">↻ Làm mới</button>
+      </div>
+    </header>
+
+    <div id="banner"></div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLb" type="button">🏆 Bảng xếp hạng Live</button>
+      <button class="tab" id="tabReview" type="button">🧑‍🏫 Thầy cô duyệt (<span id="pendingCountTab">0</span>)</button>
+    </div>
+
+    <!-- TAB 1: LEADERBOARD -->
+    <section id="panelLb">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Tổng CO₂ đã duyệt toàn trường</div>
+          <div class="val" id="kpiCo2">0 kg</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Bài đã duyệt trung thực</div>
+          <div class="val" id="kpiApproved">0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Đang chờ thầy cô duyệt</div>
+          <div class="val" id="kpiPending" style="color: var(--amber);">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:14px;">
+          <strong>Tiến độ mục tiêu chung toàn trường</strong>
+          <span id="goalText" class="muted">0 / 200 kg CO₂</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="goalFill"></div></div>
+        </div>
+        <p class="muted" id="ruleText" style="margin:8px 0 0;"></p>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Lớp / Chi đoàn</th>
+                <th>XP chính thức (kg CO₂)</th>
+                <th>Chờ duyệt</th>
+                <th>Số bài duyệt</th>
+                <th>Huy hiệu</th>
+              </tr>
+            </thead>
+            <tbody id="lbBody">
+              <tr><td colspan="6" class="muted">Chưa có dữ liệu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEACHER REVIEW -->
+    <section id="panelReview" class="hidden">
+      <div class="card" id="pinGate">
+        <h3 style="margin:0 0 6px;">Đăng nhập quyền duyệt của thầy cô</h3>
+        <p class="muted" style="margin:0 0 12px;">Nhập mã PIN thầy cô để mở chức năng chấm sự trung thực (chỉ lưu tạm trong tab trình duyệt này).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="pinInput" type="password" placeholder="Nhập mã PIN thầy cô..." />
+          <button class="btn btn-primary" id="unlockBtn" type="button">Mở khóa</button>
+        </div>
+      </div>
+
+      <div id="reviewWorkspace" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div class="filters" style="margin:0;">
+            <button class="filter-btn active" data-filter="Chờ duyệt" type="button">Chờ duyệt</button>
+            <button class="filter-btn" data-filter="Đã duyệt" type="button">Đã duyệt</button>
+            <button class="filter-btn" data-filter="Khác" type="button">Cần bổ sung / Từ chối</button>
+            <button class="filter-btn" data-filter="Tất cả" type="button">Tất cả</button>
+          </div>
+          <button class="btn" id="lockBtn" type="button">Khóa lại</button>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ====== DÁN 2 LINK CỦA BẠN VÀO ĐÂY ======
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyvJzyrXXLj1dEU9O5lrQ9xsj3pGgjeuLlIL0w3KK7RR_TLBJ3rfpJf4kdaaaXEPMcEnA/exec';
+    const FORM_URL = 'https://forms.gle/QgbkNKjDHyDbo2rQ6';
+    // ========================================
+
+    const REFRESH_MS = 20000;
+    let state = { data: null, activeTab: 'lb', filter: 'Chờ duyệt', pin: sessionStorage.getItem('ecolens_teacher_pin') || '' };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const safeUrl = (u) => {
+      const s = String(u || '').trim();
+      return /^https?:\/\//i.test(s) ? s : '';
+    };
+
+    function showToast(msg, isErr) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast' + (isErr ? ' err' : '');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function showBanner(msg, isErr) {
+      $('banner').innerHTML = msg ? `<div class="notice ${isErr ? 'error' : ''}">${esc(msg)}</div>` : '';
+    }
+
+    function tierClass(t) {
+      if (t === 'Vàng') return 'tier-gold';
+      if (t === 'Bạc') return 'tier-silver';
+      if (t === 'Đồng') return 'tier-bronze';
+      return 'tier-none';
+    }
+
+    function statusClass(s) {
+      if (s === 'Đã duyệt') return 'st-approved';
+      if (s === 'Cần bổ sung') return 'st-need';
+      if (s === 'Từ chối') return 'st-rejected';
+      return 'st-pending';
+    }
+
+    function configured() {
+      return /^https:\/\/script\.google\.com\//i.test(API_URL);
+    }
+
+    if (safeUrl(FORM_URL)) {
+      $('formLink').href = FORM_URL;
+    } else {
+      $('formLink').classList.add('hidden');
+    }
+
+    async function loadData(silent) {
+      if (!configured()) {
+        showBanner('Chưa dán URL Web App Google Apps Script vào biến API_URL trong file public/eco-hub.html.', false);
+        $('updatedAt').textContent = 'Chưa cấu hình API_URL';
+        return;
+      }
+      if (!silent) $('refreshBtn').disabled = true;
+      try {
+        const res = await fetch(API_URL + '?t=' + Date.now(), { redirect: 'follow' });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Không đọc được dữ liệu từ Google Sheets.');
+        state.data = json;
+        showBanner('', false);
+        renderAll();
+      } catch (err) {
+        showBanner('Lỗi tải dữ liệu: ' + (err.message || err), true);
+      } finally {
+        $('refreshBtn').disabled = false;
+      }
+    }
+
+    function renderAll() {
+      const d = state.data;
+      if (!d) return;
+      $('updatedAt').textContent = 'Cập nhật: ' + d.updatedAt + ' (tự làm mới mỗi 20s)';
+      $('kpiCo2').textContent = d.totalApprovedCo2 + ' kg';
+      $('kpiApproved').textContent = d.counts.approved;
+      $('kpiPending').textContent = d.counts.pending;
+      $('pendingCountTab').textContent = d.counts.pending;
+
+      const goal = d.meta.schoolGoalCo2 || 200;
+      const pct = Math.min(100, Math.round((d.totalApprovedCo2 / goal) * 100));
+      $('goalText').textContent = `${d.totalApprovedCo2} / ${goal} kg CO₂ (${pct}%)`;
+      $('goalFill').style.width = pct + '%';
+      $('ruleText').textContent = `Trần tối đa: ${d.meta.maxWeeklyXp} kg CO₂/lớp/tuần · Huy hiệu: Đồng ≥ ${d.meta.tiers.BRONZE} · Bạc ≥ ${d.meta.tiers.SILVER} · Vàng ≥ ${d.meta.tiers.GOLD}. Chỉ bài được thầy cô duyệt mới cộng vào XP chính thức.`;
+
+      if (!d.leaderboard.length) {
+        $('lbBody').innerHTML = '<tr><td colspan="6" class="muted">Chưa có bài nộp nào từ Google Form.</td></tr>';
+      } else {
+        $('lbBody').innerHTML = d.leaderboard.map((row, idx) => `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td><strong>${esc(row.className)}</strong></td>
+            <td><strong style="color:var(--green)">${row.approvedXp}</strong></td>
+            <td class="muted">${row.pendingXp > 0 ? '+' + row.pendingXp + ' kg (' + row.pendingCount + ')' : '0'}</td>
+            <td>${row.approvedCount}</td>
+            <td><span class="badge ${tierClass(row.tier)}">${esc(row.tier)}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      renderReviewAuth();
+      renderReviewList();
+    }
+
+    function renderReviewAuth() {
+      const unlocked = Boolean(state.pin);
+      $('pinGate').classList.toggle('hidden', unlocked);
+      $('reviewWorkspace').classList.toggle('hidden', !unlocked);
+    }
+
+    function renderReviewList() {
+      const d = state.data;
+      if (!d || !state.pin) return;
+      const filtered = d.items.filter((it) => {
+        if (state.filter === 'Tất cả') return true;
+        if (state.filter === 'Khác') return it.status === 'Cần bổ sung' || it.status === 'Từ chối';
+        return it.status === state.filter;
+      });
+      if (!filtered.length) {
+        $('reviewList').innerHTML = '<div class="card muted">Không có bài nào trong mục này.</div>';
+        return;
+      }
+      $('reviewList').innerHTML = filtered.map((it) => {
+        const photo = safeUrl(it.photoUrl);
+        return `
+          <div class="item-card" data-row="${it.rowNumber}">
+            <div class="item-head">
+              <div>
+                <strong>${esc(it.className)}</strong>
+                ${it.type ? `<span class="muted"> · ${esc(it.type)}</span>` : ''}
+                <div class="item-meta">Dòng #${it.rowNumber} · ${esc(it.timeDisplay)} · XP tạm tính: <strong style="color:var(--amber)">${it.xp} kg CO₂</strong></div>
+              </div>
+              <span class="badge ${statusClass(it.status)}">${esc(it.status)}</span>
+            </div>
+            <div class="item-summary">${esc(it.summary || '(Không có nội dung tóm tắt)')}</div>
+            ${photo ? `<a class="btn" href="${esc(photo)}" target="_blank" rel="noopener noreferrer">🖼️ Xem ảnh minh chứng</a>` : `<span class="muted">Không kèm link ảnh</span>`}
+            ${it.reviewedAt ? `<div class="item-meta" style="margin-top:6px;">Lần duyệt cuối: ${esc(it.reviewedAt)}</div>` : ''}
+            <div class="review-controls">
+              <input type="text" class="note-input" placeholder="Ghi chú ngắn cho lớp (tùy chọn)..." value="${esc(it.note)}" />
+              <button class="btn btn-primary act-btn" data-status="Đã duyệt" data-ts="${esc(it.rowTimestamp)}" type="button">✅ Duyệt</button>
+              <button class="btn btn-amber act-btn" data-status="Cần bổ sung" data-ts="${esc(it.rowTimestamp)}" type="button">⚠️ Cần bổ sung</button>
+              <button class="btn btn-red act-btn" data-status="Từ chối" data-ts="${esc(it.rowTimestamp)}" type="button">❌ Từ chối</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      return res.json();
+    }
+
+    $('tabLb').onclick = () => {
+      state.activeTab = 'lb';
+      $('tabLb').classList.add('active');
+      $('tabReview').classList.remove('active');
+      $('panelLb').classList.remove('hidden');
+      $('panelReview').classList.add('hidden');
+    };
+    $('tabReview').onclick = () => {
+      state.activeTab = 'review';
+      $('tabReview').classList.add('active');
+      $('tabLb').classList.remove('active');
+      $('panelReview').classList.remove('hidden');
+      $('panelLb').classList.add('hidden');
+      renderReviewAuth();
+      renderReviewList();
+    };
+    $('refreshBtn').onclick = () => loadData(false);
+
+    $('unlockBtn').onclick = async () => {
+      const pin = $('pinInput').value.trim();
+      if (!pin) return showToast('Vui lòng nhập mã PIN.', true);
+      if (!configured()) return showToast('Chưa cấu hình API_URL.', true);
+      $('unlockBtn').disabled = true;
+      try {
+        const res = await postApi({ action: 'verifyPin', pin });
+        if (!res.ok) throw new Error(res.error || 'Sai mã PIN.');
+        state.pin = pin;
+        sessionStorage.setItem('ecolens_teacher_pin', pin);
+        $('pinInput').value = '';
+        renderReviewAuth();
+        renderReviewList();
+        showToast('Đã mở khóa quyền duyệt thầy cô!');
+      } catch (err) {
+        showToast(err.message || 'Không kiểm tra được mã PIN.', true);
+      } finally {
+        $('unlockBtn').disabled = false;
+      }
+    };
+
+    $('lockBtn').onclick = () => {
+      state.pin = '';
+      sessionStorage.removeItem('ecolens_teacher_pin');
+      renderReviewAuth();
+    };
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        renderReviewList();
+      };
+    });
+
+    $('reviewList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.act-btn');
+      if (!btn) return;
+      const card = btn.closest('.item-card');
+      const rowNumber = Number(card.dataset.row);
+      const status = btn.dataset.status;
+      const rowTimestamp = btn.dataset.ts;
+      const note = card.querySelector('.note-input').value.trim();
+
+      card.querySelectorAll('.act-btn').forEach((b) => { b.disabled = true; });
+      try {
+        const res = await postApi({ pin: state.pin, rowNumber, rowTimestamp, status, note });
+        if (!res.ok) {
+          if (/PIN/i.test(res.error || '')) {
+            state.pin = '';
+            sessionStorage.removeItem('ecolens_teacher_pin');
+            renderReviewAuth();
+          }
+          throw new Error(res.error || 'Cập nhật thất bại.');
+        }
+        showToast(`Đã cập nhật dòng #${rowNumber}: ${status}`);
+        await loadData(true);
+      } catch (err) {
+        showToast(err.message || 'Lỗi gửi duyệt.', true);
+        card.querySelectorAll('.act-btn').forEach((b) => { b.disabled = false; });
+      }
+    });
+
+    loadData(false);
+    setInterval(() => {
+      if (state.activeTab === 'lb') loadData(true);
+    }, REFRESH_MS);
+  </script>
+</body>
+</html>
