@@ -2,7 +2,13 @@
 
 import { Flexbox } from '@lobehub/ui';
 import { BotPromptIcon } from '@lobehub/ui/icons';
-import { DnaIcon, MessageSquarePlusIcon, SearchIcon } from 'lucide-react';
+import {
+  ClipboardListIcon,
+  DnaIcon,
+  MessageSquarePlusIcon,
+  SearchIcon,
+  TrophyIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
@@ -69,6 +75,20 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
           onClick={() => toggleCommandMenu(true)}
         />
       )}
+      <NavItem
+        icon={TrophyIcon}
+        title="EcoLens Hub"
+        onClick={() => {
+          window.location.assign('/eco-hub.html');
+        }}
+      />
+      <NavItem
+        icon={ClipboardListIcon}
+        title="Điền Form-Kiếm XP"
+        onClick={() => {
+          window.open('https://forms.gle/QgbkNKjDHyDbo2rQ6', '_blank', 'noopener,noreferrer');
+        }}
+      />
       {showProfile && isMobileSurface() && (
         <NavItem
           active={isProfileActive}
