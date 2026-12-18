@@ -2,10 +2,11 @@ export default {
   'agentPicker.allCategories': 'All',
   'agentPicker.continue': 'Continue',
   'agentPicker.skip': 'Skip for now',
-  'agentPicker.subtitle': 'Add a few to your agent list now — discover more anytime later.',
-  'agentPicker.title': "Let's add a few agents to your list",
-  'agentPicker.title2': 'Pick the ones that match how you work',
-  'agentPicker.title3': 'You can always add more later — start with a few',
+  'agentPicker.subtitle':
+    'Pick the EcoLens tools you want to start with — you can explore more anytime later.',
+  'agentPicker.title': 'Choose your EcoLens modes',
+  'agentPicker.title2': 'Pick the ones that match your needs',
+  'agentPicker.title3': 'Start light — you can always expand later',
   'back': 'Back',
   'finish': 'Get Started',
   'flow.footer.continue': 'Continue',
@@ -13,11 +14,11 @@ export default {
   'flow.skip': 'Skip',
   'flow.steps.chiefAgent.avatarUpload': 'Upload your own avatar',
   'flow.steps.chiefAgent.birthday': 'Born {{date}}',
-  'flow.steps.chiefAgent.defaultName': 'Potato',
-  'flow.steps.chiefAgent.hint': 'Customize your chief agent operator',
-  'flow.steps.chiefAgent.hire': 'Hire this agent',
-  'flow.steps.chiefAgent.hireError': 'Failed to hire this agent, please try again',
-  'flow.steps.chiefAgent.namePlaceholder': 'Name your agent',
+  'flow.steps.chiefAgent.defaultName': 'EcoLens AI',
+  'flow.steps.chiefAgent.hint': 'Customize your green-action assistant',
+  'flow.steps.chiefAgent.hire': 'Activate this assistant',
+  'flow.steps.chiefAgent.hireError': 'Failed to activate this assistant, please try again',
+  'flow.steps.chiefAgent.namePlaceholder': 'Name your assistant',
   'flow.steps.chiefAgent.personas.blueprint.intro':
     'I habitually think one step ahead and name the risks first.',
   'flow.steps.chiefAgent.personas.breeze.intro':
@@ -39,7 +40,7 @@ export default {
   'flow.steps.chiefAgent.personas.latte.intro':
     "Take it slow — that's how things come out just right.",
   'flow.steps.chiefAgent.personas.lobe.intro':
-    "Whatever the task, I'm happy to start from scratch with you.",
+    "Whatever environmental situation you bring, I'm ready to tackle it with you.",
   'flow.steps.chiefAgent.personas.maestro.intro':
     'Whatever lands on my desk, I want to give it grace and rhythm.',
   'flow.steps.chiefAgent.personas.moss.intro':
@@ -50,7 +51,7 @@ export default {
     'I notice the details others miss — usually first.',
   'flow.steps.chiefAgent.personas.sienna.intro':
     'I love turning any idea into something vivid and story-like.',
-  'flow.steps.chiefAgent.title': 'Meet your Chief Agent',
+  'flow.steps.chiefAgent.title': 'Meet your EcoLens AI',
   'flow.steps.connectApps.apps.github.description':
     'We analyze your repos and contributions to understand your tech stack, skills, and work style',
   'flow.steps.connectApps.apps.gmail.description':
@@ -64,7 +65,8 @@ export default {
   'flow.steps.connectApps.autoConnectCountdown': 'Connect in {{countdown}}s',
   'flow.steps.connectApps.connect': 'Connect',
   'flow.steps.connectApps.connected': 'Connected',
-  'flow.steps.connectApps.description': 'Add a few apps to help shape a more personal experience.',
+  'flow.steps.connectApps.description':
+    'Add a few apps to help personalize your EcoLens experience.',
   'flow.steps.connectApps.gmailPermissionModal.continueAuthorization': 'Continue authorization',
   'flow.steps.connectApps.gmailPermissionModal.description':
     'Without Gmail read permission, your assistant cannot learn about you from your inbox.',
@@ -72,7 +74,7 @@ export default {
     'This does not affect the rest of onboarding. You can skip for now and continue.',
   'flow.steps.connectApps.gmailPermissionModal.skipAndContinue': 'Skip and continue',
   'flow.steps.connectApps.gmailPermissionModal.title': 'More permission needed',
-  'flow.steps.connectApps.title': 'Begin the shape of you',
+  'flow.steps.connectApps.title': 'Connect familiar tools',
   'flow.steps.learnYourWorld.analysisFailed':
     'We could not finish analyzing your connected sources.',
   'flow.steps.learnYourWorld.description': 'Building your user profile',
@@ -93,10 +95,10 @@ export default {
   'flow.steps.messenger.connected': 'Connected',
   'flow.steps.messenger.localAgents.download': 'Download',
   'flow.steps.messenger.localAgents.note':
-    "To link local agents, you'll need to download the desktop app first.",
+    "To link local tools, you'll need to download the desktop app first.",
   'flow.steps.messenger.localAgents.subtitle':
-    "Link tools like Claude Code, Codex, and I'll help keep them all in line.",
-  'flow.steps.messenger.localAgents.title': 'Got Other Agents Working for You?',
+    'Link your preferred channels so EcoLens can help keep everything organized.',
+  'flow.steps.messenger.localAgents.title': 'Want to connect other tools?',
   'flow.steps.messenger.platforms.discord': 'Discord',
   'flow.steps.messenger.platforms.slack': 'Slack',
   'flow.steps.messenger.platforms.telegram': 'Telegram',
@@ -121,12 +123,12 @@ export default {
   'flow.steps.starterTasks.addTasks_other': 'Add {{count}} tasks',
   'flow.steps.starterTasks.createError': 'Could not add these tasks. Please try again.',
   'flow.steps.starterTasks.play': 'Play',
-  'flow.steps.starterTasks.quote': "I'll suggest automations that might ",
-  'flow.steps.starterTasks.quoteHighlight': 'save you time.',
+  'flow.steps.starterTasks.quote': "I'll suggest green actions that make ",
+  'flow.steps.starterTasks.quoteHighlight': 'caring for your surroundings easier.',
   'flow.steps.starterTasks.sectionLabel': 'Suggested starter tasks',
   'flow.steps.starterTasks.subline':
-    'Assign clear tasks to your CAO, then track its progress as it completes each one.',
-  'flow.steps.starterTasks.title': 'See exactly how we get things done.',
+    'Share a situation or photo with EcoLens AI, then follow each step it prepares.',
+  'flow.steps.starterTasks.title': 'See exactly how EcoLens AI handles a situation.',
   'interests.area.business': 'Business & Strategy',
   'interests.area.coding': 'Programming & Development',
   'interests.area.creator': 'Creator Economy',
@@ -159,26 +161,27 @@ export default {
   'responseLanguage.title2': 'Start with language, build true understanding.',
   'responseLanguage.title3': 'Let me speak clearly and understand you better~',
   'telemetry.agreement':
-    'All data collected is anonymous and used solely to improve the product experience. By continuing, you confirm that you understand and agree to the <terms>Terms and Conditions</terms> and <privacy>Privacy Policy</privacy>.',
+    'By continuing, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.',
   'telemetry.desc':
-    'I’m your Agent concierge—here to help you think, create, and manage Agents and Groups.',
-  'telemetry.next': "Let's get started",
+    'Your green-action assistant for high school students — turning everyday environmental situations into real action.',
+  'telemetry.next': 'Get started',
   'telemetry.privacy': 'Privacy Policy',
   'telemetry.rows.collaborate.desc':
-    'Here, people and Agents work, learn, and evolve together—letting productivity flow naturally.',
-  'telemetry.rows.collaborate.title': 'Collaborate · Evolve with Intelligence',
-  'telemetry.rows.create.desc': 'From idea to action. Just think it, and your Agent is born.',
-  'telemetry.rows.create.title': 'Create · Turn Inspiration into Reality',
+    'Generate a Green Action Certificate (SVG) for your Youth Union or an incident report ready for local authorities.',
+  'telemetry.rows.collaborate.title': 'Connect · School Union & Local Ward',
+  'telemetry.rows.create.desc':
+    'Upload photos of waste, used batteries, or plants for proper handling steps and Decree 412/2026/NĐ-CP lookup.',
+  'telemetry.rows.create.title': 'Analyze · Action Guide & Law',
   'telemetry.rows.evolve.desc':
-    'Every interaction helps me understand you better—not just in response, but in comprehension.',
-  'telemetry.rows.evolve.title': 'Evolve · The More You Use, the Better I Know You',
+    'Estimate CO₂ reductions from standardized data instead of vague answers.',
+  'telemetry.rows.evolve.title': 'Quantify · Real CO₂ Impact',
   'telemetry.rows.privacy.desc':
-    'We use anonymized data to continuously improve the experience. You can change this anytime in your privacy preferences.',
-  'telemetry.rows.privacy.title': "Let's Make {{appName}} Even Better Together",
+    'We use anonymized data to continuously improve EcoLens. You can change this anytime in your privacy preferences.',
+  'telemetry.rows.privacy.title': "Let's Make EcoLens Even Better Together",
   'telemetry.terms': 'Terms of Service',
-  'telemetry.title': "Hey there, I'm {{name}}",
-  'telemetry.title2': 'Nice to meet you~',
-  'telemetry.title3': "Loooobe! Let's get started!",
+  'telemetry.title': "Hey there, I'm EcoLens AI",
+  'telemetry.title2': 'Sort waste right, know the law',
+  'telemetry.title3': 'Turn green actions into proof',
   'username.hint': 'You can change this anytime in settings',
   'username.placeholder': 'Enter your name...',
   'username.title': 'By the way, what should I call you?',
