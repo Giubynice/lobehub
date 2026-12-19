@@ -5,6 +5,7 @@ import { BotPromptIcon } from '@lobehub/ui/icons';
 import {
   ClipboardListIcon,
   DnaIcon,
+  MessageSquareHeartIcon,
   MessageSquarePlusIcon,
   SearchIcon,
   TrophyIcon,
@@ -87,6 +88,13 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
         title="Điền Form-Kiếm XP"
         onClick={() => {
           window.open('https://forms.gle/QgbkNKjDHyDbo2rQ6', '_blank', 'noopener,noreferrer');
+        }}
+      />
+      <NavItem
+        icon={MessageSquareHeartIcon}
+        title="Đánh giá & Phản hồi"
+        onClick={() => {
+          window.open('https://forms.gle/VNyskg8W9wTm9Bhs8', '_blank', 'noopener,noreferrer');
         }}
       />
       {showProfile && isMobileSurface() && (
