@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useEcoSurvey } from './useEcoSurvey';
 
 // Thay bằng link Google Form khảo sát của bro
-const SURVEY_FORM_URL = 'https://forms.gle/YOUR_SURVEY_FORM_ID';
+const SURVEY_FORM_URL = 'https://forms.gle/5QUMnRLcMSBrNRdf6';
 
 interface EcoSurveyPopupProps {
   /** Truyền true khi WelcomeModal / video / driver.js tour đang mở */
