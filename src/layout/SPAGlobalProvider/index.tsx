@@ -7,7 +7,7 @@ import { Component, type CSSProperties, lazy, memo, type PropsWithChildren, Susp
 import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyticsProviderWrapper';
 import { DragUploadProvider } from '@/components/DragUploadZone/DragUploadProvider';
 import { isDesktop } from '@/const/version';
-import { EcoOnboarding } from '@/features/EcoOnboarding/EcoOnboarding';
+import { EcoSurveyPopup } from '@/features/EcoOnboarding/EcoSurveyPopup';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 import AuthProvider from '@/layout/AuthProvider';
 import { MarketAuthProvider } from '@/layout/AuthProvider/MarketAuth';
@@ -108,7 +108,7 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
                 <ModalHost />
                 <ToastHost />
                 <ContextMenuHost />
-                <EcoOnboarding />
+                <EcoSurveyPopup isOnboardingActive={false} />
                 <Suspense>
                   <TaskDock />
                   {isDesktop && !window.location.pathname.startsWith('/popup') && (
