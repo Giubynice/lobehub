@@ -9,7 +9,7 @@ import {
 import { DEFAULT_AGENT_META } from '../meta';
 import { DEFAULT_MODEL } from './llm';
 
-export const DEFAULT_AGENT_TTS_CONFIG: LobeAgentTTSConfig = {
+export const DEFAULTT_AGENT_TTS_CONFIG: LobeAgentTTSConfig = {
   showAllLocaleVoice: false,
   ttsService: 'openai',
   voice: {
