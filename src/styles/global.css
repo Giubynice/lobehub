@@ -314,7 +314,7 @@ html[data-theme='dark'] body {
   background-attachment: fixed !important;
 }
 
-/* Ảnh nền trang chủ EcoLens (dark mode) - đặt ảnh tại src/styles/eco-bg.png (cùng thư mục với global.css) */
+/* Ảnh nền trang chủ EcoLens (dark mode) - giữ sắc nét */
 html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) {
   background-color: transparent !important;
   background-image: url('./eco-bg.png') !important;
@@ -326,6 +326,40 @@ html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main'
 html[data-theme='dark'] main:has([data-testid='home-main']),
 html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) > .lobe-scroll-area__content,
 html[data-theme='dark'] [data-testid='home-main'] {
+  background: transparent !important;
+}
+
+/* Ảnh nền mờ cho khung hội thoại EcoLens Agent (dark mode) - dùng chung src/styles/eco-bg.png */
+html[data-theme='dark'] .ecolens-chat-bg {
+  position: relative !important;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+
+html[data-theme='dark'] .ecolens-chat-bg::before {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  inset: -28px;
+
+  background-image:
+    linear-gradient(rgba(3, 25, 18, 0.62), rgba(3, 25, 18, 0.72)),
+    url('./eco-bg.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  /* Chỉnh độ mờ ở blur() và độ tối ở hai số 0.62 / 0.72 bên trên */
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
+}
+
+html[data-theme='dark'] .ecolens-chat-bg [data-virtuoso-scroller],
+html[data-theme='dark'] .ecolens-chat-bg .lobe-scroll-area__viewport,
+html[data-theme='dark'] .ecolens-chat-bg .lobe-scroll-area__content {
   background: transparent !important;
 }
 
