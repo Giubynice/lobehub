@@ -6,8 +6,54 @@ export const ECO_FORM_URL = 'https://forms.gle/QgbkNKjDHyDbo2rQ6';
 
 interface EcoTourStep {
   description: string;
+  getTarget?: () => HTMLElement | null;
   selector: string;
   title: string;
+}
+
+function isVisible(el: HTMLElement | null): el is HTMLElement {
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0;
+}
+
+function findPlusUploadButton(): HTMLElement | null {
+  // 1. Ưu tiên nếu sau này bro có gắn tay data-eco-tour="upload-btn"
+  const explicit = document.querySelector<HTMLElement>('[data-eco-tour="upload-btn"]');
+  if (isVisible(explicit)) return explicit;
+
+  // 2. Tìm từ ô nhập chat leo lên container của khung chat để tránh bắt nhầm nút + ở chỗ khác
+  const input = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]');
+  const inputRoot =
+    input?.closest('[class*="ChatInput"], [class*="editor"], form') ??
+    input?.parentElement?.parentElement?.parentElement ??
+    document;
+
+  const buttons = Array.from(inputRoot.querySelectorAll<HTMLElement>('button, [role="button"]')).filter(
+    isVisible,
+  );
+
+  // Tìm theo class icon lucide-plus hoặc dấu +
+  const byPlusIcon = buttons.find((btn) => {
+    const text = (btn.textContent || '').trim();
+    if (text === '+') return true;
+    const svg = btn.querySelector('svg');
+    if (svg) {
+      const cls = svg.getAttribute('class') || '';
+      if (/plus/i.test(cls)) return true;
+    }
+    const label = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''}`;
+    return /(upload|attach|file|add|plus|đính kèm|tải|ảnh|thêm)/i.test(label);
+  });
+  if (byPlusIcon) return byPlusIcon;
+
+  // 3. Fallback: nút nằm ngay sau nút có chữ "Agent" trong thanh công cụ khung chat
+  const agentIdx = buttons.findIndex((btn) => /agent/i.test(btn.textContent || ''));
+  if (agentIdx !== -1 && buttons[agentIdx + 1]) {
+    return buttons[agentIdx + 1];
+  }
+
+  return null;
 }
 
 const TOUR_STEPS: EcoTourStep[] = [
@@ -19,7 +65,8 @@ const TOUR_STEPS: EcoTourStep[] = [
   },
   {
     description:
-      'Đính kèm ảnh rác thải hoặc lá cây để AI nhận diện, hướng dẫn phân loại đúng quy định và gợi ý cách xử lý sinh học.',
+      'Bấm nút dấu + này để đính kèm ảnh rác thải hoặc lá cây, AI sẽ nhận diện, hướng dẫn phân loại và gợi ý cách xử lý.',
+    getTarget: findPlusUploadButton,
     selector: '[data-eco-tour="upload-btn"]',
     title: '2. Gửi ảnh nhận diện',
   },
@@ -59,12 +106,14 @@ function removeExistingTour() {
   document.getElementById(POPOVER_ID)?.remove();
 }
 
-function findTarget(selector: string): HTMLElement | null {
+function findTarget(step: EcoTourStep): HTMLElement | null {
   try {
-    const el = document.querySelector<HTMLElement>(selector);
-    if (!el) return null;
-    const rect = el.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return null;
+    if (step.getTarget) {
+      const custom = step.getTarget();
+      if (isVisible(custom)) return custom;
+    }
+    const el = document.querySelector<HTMLElement>(step.selector);
+    if (!isVisible(el)) return null;
     return el;
   } catch {
     return null;
@@ -170,7 +219,7 @@ export function startEcoTour(onComplete?: () => void) {
 
   const renderStep = () => {
     const step = TOUR_STEPS[currentIndex];
-    const target = findTarget(step.selector);
+    const target = findTarget(step);
 
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
@@ -221,7 +270,7 @@ export function startEcoTour(onComplete?: () => void) {
 
   const handleResize = () => {
     const step = TOUR_STEPS[currentIndex];
-    positionPopover(findTarget(step.selector));
+    positionPopover(findTarget(step));
   };
 
   const handleKeyDown = (e: KeyboardEvent) => {
