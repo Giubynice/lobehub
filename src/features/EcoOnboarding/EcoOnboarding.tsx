@@ -10,6 +10,11 @@ import { EcoWelcomeModal } from './EcoWelcomeModal';
 const ONBOARDING_STATUS_KEY = 'ecolens_onboarding_status';
 const OPEN_EVENT = 'ecolens:open-onboarding';
 
+function isLobeOnboardingPath() {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.toLowerCase().includes('/onboarding');
+}
+
 export function openEcoOnboarding() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(OPEN_EVENT));
@@ -43,16 +48,42 @@ export const EcoHelpButton = memo(() => (
 EcoHelpButton.displayName = 'EcoHelpButton';
 
 export const EcoOnboarding = memo(() => {
+  const [inLobeOnboarding, setInLobeOnboarding] = useState(() => isLobeOnboardingPath());
   const [modalOpen, setModalOpen] = useState(false);
   const [tourRunning, setTourRunning] = useState(false);
 
+  // Theo dõi URL khi chuyển trang trong SPA (từ /onboarding sang màn chính)
   useEffect(() => {
+    const syncPath = () => setInLobeOnboarding(isLobeOnboardingPath());
+    syncPath();
+
+    window.addEventListener('popstate', syncPath);
+    const timer = window.setInterval(syncPath, 500);
+
+    return () => {
+      window.removeEventListener('popstate', syncPath);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // Chỉ mở EcoWelcomeModal sau khi đã rời trang onboarding mặc định của LobeHub
+  useEffect(() => {
+    if (inLobeOnboarding) {
+      setModalOpen(false);
+      return;
+    }
+
     try {
       const status = localStorage.getItem(ONBOARDING_STATUS_KEY);
       if (!status) setModalOpen(true);
     } catch {}
+  }, [inLobeOnboarding]);
 
-    const handleOpen = () => setModalOpen(true);
+  // Lắng nghe nút ? để mở lại hướng dẫn bất kỳ lúc nào
+  useEffect(() => {
+    const handleOpen = () => {
+      if (!isLobeOnboardingPath()) setModalOpen(true);
+    };
     window.addEventListener(OPEN_EVENT, handleOpen);
     return () => window.removeEventListener(OPEN_EVENT, handleOpen);
   }, []);
@@ -81,11 +112,11 @@ export const EcoOnboarding = memo(() => {
   return (
     <>
       <EcoWelcomeModal
-        open={modalOpen}
+        open={modalOpen && !inLobeOnboarding}
         onClose={handleClose}
         onStartTour={handleStartTour}
       />
-      <EcoSurveyPopup isOnboardingActive={modalOpen || tourRunning} />
+      <EcoSurveyPopup isOnboardingActive={inLobeOnboarding || modalOpen || tourRunning} />
     </>
   );
 });
