@@ -17,18 +17,22 @@ function isVisible(el: HTMLElement | null): el is HTMLElement {
   return rect.width > 0 && rect.height > 0;
 }
 
+function getInputRoot(): ParentNode {
+  const input = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]');
+  return (
+    input?.closest('[class*="ChatInput"], [class*="editor"], form') ??
+    input?.parentElement?.parentElement?.parentElement ??
+    document
+  );
+}
+
 function findPlusUploadButton(): HTMLElement | null {
   // 1. Ưu tiên nếu sau này bro có gắn tay data-eco-tour="upload-btn"
   const explicit = document.querySelector<HTMLElement>('[data-eco-tour="upload-btn"]');
   if (isVisible(explicit)) return explicit;
 
   // 2. Tìm từ ô nhập chat leo lên container của khung chat để tránh bắt nhầm nút + ở chỗ khác
-  const input = document.querySelector<HTMLElement>('textarea, [contenteditable="true"]');
-  const inputRoot =
-    input?.closest('[class*="ChatInput"], [class*="editor"], form') ??
-    input?.parentElement?.parentElement?.parentElement ??
-    document;
-
+  const inputRoot = getInputRoot();
   const buttons = Array.from(inputRoot.querySelectorAll<HTMLElement>('button, [role="button"]')).filter(
     isVisible,
   );
@@ -47,10 +51,37 @@ function findPlusUploadButton(): HTMLElement | null {
   });
   if (byPlusIcon) return byPlusIcon;
 
-  // 3. Fallback: nút nằm ngay sau nút có chữ "Agent" trong thanh công cụ khung chat
-  const agentIdx = buttons.findIndex((btn) => /agent/i.test(btn.textContent || ''));
+  // 3. Fallback: nút nằm ngay sau nút có chữ "Agent" hoặc "Trò chuyện" trong thanh công cụ khung chat
+  const agentIdx = buttons.findIndex((btn) => /(agent|trò chuyện)/i.test(btn.textContent || ''));
   if (agentIdx !== -1 && buttons[agentIdx + 1]) {
     return buttons[agentIdx + 1];
+  }
+
+  return null;
+}
+
+function findModelButton(): HTMLElement | null {
+  // 1. Ưu tiên nếu sau này bro có gắn tay data-eco-tour="model-select"
+  const explicit = document.querySelector<HTMLElement>('[data-eco-tour="model-select"]');
+  if (isVisible(explicit)) return explicit;
+
+  // 2. Tìm các nút bên trong khung nhập chat có tên model (Gemini / Claude / GPT / ...)
+  const inputRoot = getInputRoot();
+  const buttons = Array.from(inputRoot.querySelectorAll<HTMLElement>('button, [role="button"]')).filter(
+    isVisible,
+  );
+
+  const byModelName = buttons.find((btn) => {
+    const text = `${btn.textContent || ''} ${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''}`;
+    return /(gemini|claude|gpt|llama|deepseek|flash|sonnet|opus|model|mô hình|minimal|tối thiểu)/i.test(
+      text,
+    );
+  });
+  if (byModelName) return byModelName;
+
+  // 3. Fallback: nút nằm ngay trước nút gửi (nút tròn xanh cuối cùng bên phải khung chat)
+  if (buttons.length >= 2) {
+    return buttons[buttons.length - 2];
   }
 
   return null;
@@ -72,13 +103,14 @@ const TOUR_STEPS: EcoTourStep[] = [
   },
   {
     description:
-      'Chọn các chủ đề sống xanh, tạo báo cáo tác động môi trường hoặc chuyển đổi nhanh giữa các chế độ hỗ trợ.',
-    selector: '[data-eco-tour="agent-menu"], aside',
-    title: '3. Thanh điều hướng & Agent',
+      'Chọn Model AI Gemini hoặc Claude để hỗ trợ sống xanh và bảo vệ môi trường theo đúng khung pháp lý.',
+    getTarget: findModelButton,
+    selector: '[data-eco-tour="model-select"]',
+    title: '3. Chọn Model AI',
   },
   {
     description:
-      'Theo dõi tiến độ thi đua, gửi minh chứng hoạt động xanh và đua Top tại cổng EcoLens Hub.',
+      'Theo dõi tiến độ thi đua, gửi minh chứng hoạt động xanh hoặc phản ánh về hành vi phá hoại môi trường và đua Top tại cổng EcoLens Hub.',
     selector: '[data-eco-tour="eco-hub"]',
     title: '4. EcoLens Hub & Đua Top',
   },
