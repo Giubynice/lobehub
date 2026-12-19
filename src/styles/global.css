@@ -314,10 +314,10 @@ html[data-theme='dark'] body {
   background-attachment: fixed !important;
 }
 
-/* Ảnh nền trang chủ EcoLens (dark mode) - đặt ảnh tại public/eco-bg.png */
+/* Ảnh nền trang chủ EcoLens (dark mode) - đặt ảnh tại src/styles/eco-bg.png (cùng thư mục với global.css) */
 html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) {
   background-color: transparent !important;
-  background-image: url('/eco-bg.png') !important;
+  background-image: url('./eco-bg.png') !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
@@ -339,6 +339,7 @@ html[data-theme='dark'] [data-testid='home-main'] {
 .ant-layout-sider,
 aside {
   background: rgba(240, 253, 244, 0.68) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
   backdrop-filter: blur(14px) !important;
   border-right: 1px solid rgba(16, 185, 129, 0.22) !important;
 }
