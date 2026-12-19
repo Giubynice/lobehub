@@ -165,7 +165,7 @@ export class TopicService {
   };
 
   getRecentTopics = async (limit?: number): Promise<RecentTopic[]> => {
-    return lambdaClient.topic.recentTopics.query({ limit });
+    return lambdaClient.topic.recentTopics.query({ limit: Math.min(limit ?? 4, 4) });
   };
 
   hasTopicFiles = async (ids: string[]): Promise<boolean> => {
