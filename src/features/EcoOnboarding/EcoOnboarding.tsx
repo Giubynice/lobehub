@@ -30,18 +30,25 @@ export const EcoHelpButton = memo(() => (
     onClick={openEcoOnboarding}
     style={{
       alignItems: 'center',
-      background: 'transparent',
-      border: '1px solid rgba(16, 185, 129, 0.35)',
-      borderRadius: 8,
-      color: '#10b981',
+      backdropFilter: 'blur(8px)',
+      background: 'rgba(10, 42, 29, 0.85)',
+      border: '1px solid rgba(52, 211, 153, 0.45)',
+      borderRadius: '999px',
+      bottom: 16,
+      boxShadow: '0 6px 18px rgba(0, 0, 0, 0.3)',
+      color: '#34d399',
       cursor: 'pointer',
       display: 'inline-flex',
-      height: 32,
+      height: 36,
       justifyContent: 'center',
-      width: 32,
+      position: 'fixed',
+      right: 64,
+      WebkitBackdropFilter: 'blur(8px)',
+      width: 36,
+      zIndex: 999,
     }}
   >
-    <HelpCircle size={18} />
+    <HelpCircle size={19} />
   </button>
 ));
 
@@ -111,6 +118,7 @@ export const EcoOnboarding = memo(() => {
 
   return (
     <>
+      {!inLobeOnboarding && !modalOpen && <EcoHelpButton />}
       <EcoWelcomeModal
         open={modalOpen && !inLobeOnboarding}
         onClose={handleClose}
