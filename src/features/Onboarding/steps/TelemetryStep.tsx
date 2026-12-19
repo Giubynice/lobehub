@@ -186,7 +186,7 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
                     style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
                     target="_blank"
                   >
-                    {t('telemetry.terms')}
+                    {t('telemetry.privacy')}
                   </a>
                 ),
                 terms: (
@@ -196,7 +196,7 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
                     style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
                     target="_blank"
                   >
-                    {t('telemetry.privacy')}
+                    {t('telemetry.terms')}
                   </a>
                 ),
               }}
