@@ -1,12 +1,13 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
 import { Volume2, VolumeX, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ECO_HUB_URL } from './ecoTour';
 
-// Thay bằng đường dẫn video thật trong /public (vd: '/eco-hub-intro.mp4') hoặc URL HTTPS
+// ĐỔI ĐÚNG TÊN FILE .mp4 trong thư mục public/ (phân biệt HOA/thường, KHÔNG ghi /public)
+// Ví dụ file là public/eco-hub-intro.mp4 -> '/eco-hub-intro.mp4'
 const INTRO_VIDEO_URL = '/eco-hub-intro.mp4';
 
 type ModalStep = 'video' | 'welcome';
@@ -17,32 +18,129 @@ interface EcoWelcomeModalProps {
   open: boolean;
 }
 
-export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTour, open }) => {
-  const [step, setStep] = useState<ModalStep>('welcome');
+const IntroVideoPlayer = memo(() => {
   const [isMuted, setIsMuted] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  // Chạy đúng lúc <video> vừa mount sau animation mode="wait"
   useEffect(() => {
-    if (open) {
-      setStep('welcome');
-      setIsMuted(true);
-    }
-  }, [open]);
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.play().catch(() => {});
+  }, []);
 
   const handleToggleMute = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    if (videoRef.current) {
-      videoRef.current.muted = nextMuted;
+    const video = videoRef.current;
+    if (video) {
+      video.muted = nextMuted;
       if (!nextMuted) {
-        videoRef.current.play().catch(() => {});
+        if (video.volume === 0) video.volume = 1;
+        video.play().catch(() => {});
       }
     }
   };
 
-  const handleStartTourClick = () => {
-    onStartTour();
-  };
+  if (errorMsg) {
+    return (
+      <div
+        style={{
+          backgroundColor: '#0f2419',
+          border: '1px solid rgba(248, 113, 113, 0.45)',
+          borderRadius: 12,
+          color: '#fecaca',
+          fontSize: 13,
+          lineHeight: 1.5,
+          marginBottom: 12,
+          padding: '16px 14px',
+        }}
+      >
+        {errorMsg}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        backgroundColor: '#0f2419',
+        border: '1px solid rgba(16, 185, 129, 0.25)',
+        borderRadius: 12,
+        marginBottom: 12,
+        overflow: 'hidden',
+        position: 'relative',
+      }}
+    >
+      <video
+        autoPlay
+        controls
+        loop
+        muted={isMuted}
+        playsInline
+        preload="auto"
+        ref={videoRef}
+        src={INTRO_VIDEO_URL}
+        onCanPlay={() => setErrorMsg(null)}
+        onError={(e) => {
+          const code = e.currentTarget.error?.code;
+          setErrorMsg(
+            code === 4
+              ? `Không tìm thấy hoặc sai định dạng file (${INTRO_VIDEO_URL}). Kiểm tra lại tên file chính xác trong public/ (MP4 H.264).`
+              : `Không phát được video (${INTRO_VIDEO_URL}${code ? `, mã lỗi ${code}` : ''}).`,
+          );
+        }}
+        onVolumeChange={(e) => {
+          setIsMuted(e.currentTarget.muted || e.currentTarget.volume === 0);
+        }}
+        style={{
+          backgroundColor: '#0f2419',
+          display: 'block',
+          maxHeight: 280,
+          objectFit: 'contain',
+          width: '100%',
+        }}
+      />
+      <button
+        aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
+        type="button"
+        onClick={handleToggleMute}
+        style={{
+          alignItems: 'center',
+          backgroundColor: 'rgba(0, 0, 0, 0.65)',
+          border: '1px solid rgba(255,255,255,0.2)',
+          borderRadius: 999,
+          color: '#fff',
+          cursor: 'pointer',
+          display: 'flex',
+          fontSize: 12,
+          gap: 4,
+          padding: '5px 10px',
+          position: 'absolute',
+          right: 8,
+          top: 8,
+        }}
+      >
+        {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+        <span>{isMuted ? 'Bật tiếng' : 'Tắt tiếng'}</span>
+      </button>
+    </div>
+  );
+});
+
+IntroVideoPlayer.displayName = 'IntroVideoPlayer';
+
+export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTour, open }) => {
+  const [step, setStep] = useState<ModalStep>('welcome');
+
+  useEffect(() => {
+    if (open) {
+      setStep('welcome');
+    }
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -73,8 +171,8 @@ export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTou
               border: '1px solid rgba(16, 185, 129, 0.45)',
               borderRadius: 16,
               color: '#f0fdf4',
-              maxWidth: 440,
               maxHeight: '90vh',
+              maxWidth: 440,
               overflowY: 'auto',
               padding: 20,
               position: 'relative',
@@ -190,50 +288,7 @@ export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTou
                     Cách đua Top 1–2–3 trên EcoLens Hub
                   </h3>
 
-                  <div
-                    style={{
-                      backgroundColor: '#0f2419',
-                      border: '1px solid rgba(16, 185, 129, 0.25)',
-                      borderRadius: 12,
-                      marginBottom: 12,
-                      overflow: 'hidden',
-                      position: 'relative',
-                    }}
-                  >
-                    <video
-                      autoPlay
-                      loop
-                      muted={isMuted}
-                      playsInline
-                      preload="metadata"
-                      ref={videoRef}
-                      src={INTRO_VIDEO_URL}
-                      style={{ display: 'block', maxHeight: 240, objectFit: 'cover', width: '100%' }}
-                    />
-                    <button
-                      aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
-                      type="button"
-                      onClick={handleToggleMute}
-                      style={{
-                        alignItems: 'center',
-                        backgroundColor: 'rgba(0, 0, 0, 0.6)',
-                        border: '1px solid rgba(255,255,255,0.2)',
-                        borderRadius: 999,
-                        bottom: 8,
-                        color: '#fff',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        fontSize: 12,
-                        gap: 4,
-                        padding: '5px 10px',
-                        position: 'absolute',
-                        right: 8,
-                      }}
-                    >
-                      {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                      <span>{isMuted ? 'Bật tiếng' : 'Tắt tiếng'}</span>
-                    </button>
-                  </div>
+                  <IntroVideoPlayer />
 
                   <ol
                     style={{
@@ -253,7 +308,7 @@ export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTou
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.97 }}
-                      onClick={handleStartTourClick}
+                      onClick={onStartTour}
                       style={{
                         backgroundColor: '#10b981',
                         border: 'none',
@@ -286,7 +341,7 @@ export const EcoWelcomeModal = memo<EcoWelcomeModalProps>(({ onClose, onStartTou
                           textDecoration: 'none',
                         }}
                       >
-                        Mở eco-hub.html
+                        Mở EcoLens Hub
                       </a>
 
                       <button
