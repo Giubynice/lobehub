@@ -27,8 +27,108 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    /* ===== HAI DẢI ẢNH TÌNH NGUYỆN CUỘN VÔ TẬN ===== */
+    .marquee-rail {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 210px;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: auto;
+      display: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .marquee-rail.left { left: 16px; }
+    .marquee-rail.right { right: 16px; }
+    @media (min-width: 1480px) {
+      .marquee-rail { display: block; }
+    }
+    @media (min-width: 1280px) and (max-width: 1479px) {
+      .marquee-rail { display: block; width: 150px; }
+    }
+    .marquee-track {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      will-change: transform;
+    }
+    .marquee-rail.left .marquee-track {
+      animation: scrollUp 42s linear infinite;
+    }
+    .marquee-rail.right .marquee-track {
+      animation: scrollDown 46s linear infinite;
+    }
+    .marquee-rail:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes scrollUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+    @keyframes scrollDown {
+      from { transform: translateY(-50%); }
+      to { transform: translateY(0); }
+    }
+    .photo-tile {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: #0f1c16;
+      opacity: 0.62;
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      aspect-ratio: 3 / 4;
+      flex-shrink: 0;
+    }
+    .photo-tile:hover {
+      opacity: 1;
+      transform: scale(1.03);
+      border-color: var(--green);
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 18px 8px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ecfdf5;
+      background: linear-gradient(transparent, rgba(4, 15, 10, 0.88));
+    }
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: radial-gradient(circle at 30% 20%, #193829, #0c1913);
+    }
+    .photo-fallback span { font-size: 28px; }
+
+    /* ===== NỘI DUNG CHÍNH ===== */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
     header {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
       justify-content: space-between; margin-bottom: 18px;
@@ -48,8 +148,9 @@
     .btn-primary:hover { background: var(--green-dark); color: #fff; }
     .btn-amber { background: #3b2a0a; border-color: var(--amber); color: #fde68a; }
     .btn-red { background: #3b1214; border-color: var(--red); color: #fecaca; }
+    .btn-gold { background: #3a3008; border-color: var(--gold); color: var(--gold); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab {
       padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer;
@@ -59,6 +160,36 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px; margin-bottom: 14px;
     }
+
+    /* ===== COUNTDOWN MÙA ĐUA ===== */
+    .countdown-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #10261b 0%, #163325 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .countdown-card.podium-mode {
+      background: linear-gradient(135deg, #2d2508 0%, #1c2414 100%);
+      border-color: var(--gold);
+    }
+    .cd-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .cd-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cd-boxes { display: flex; gap: 8px; align-items: center; }
+    .cd-box {
+      min-width: 54px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(6, 15, 10, 0.65);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .cd-num { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--green); font-variant-numeric: tabular-nums; }
+    .countdown-card.podium-mode .cd-num { color: var(--gold); }
+    .cd-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+
     .notice {
       background: #2f2409; border: 1px solid var(--amber); color: #fef3c7;
       border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px;
@@ -112,14 +243,160 @@
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
     .toast {
-      position: fixed; right: 16px; bottom: 16px; z-index: 99;
+      position: fixed; right: 16px; bottom: 16px; z-index: 120;
       background: #143622; border: 1px solid var(--green); color: var(--text);
       padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
     }
     .toast.err { background: #3b1214; border-color: var(--red); }
+
+    /* ===== POPUP TOP 3 KIỂU KAHOOT ===== */
+    .podium-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 10, 7, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      top: -16px;
+      width: 9px;
+      height: 16px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: confettiFall linear infinite;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(720deg); }
+    }
+    .podium-modal {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      background: radial-gradient(circle at top, #1b3828 0%, #0d1a14 70%);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    }
+    .podium-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(15, 28, 22, 0.9);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .podium-close:hover { border-color: var(--gold); color: var(--gold); }
+    .podium-heading {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+    .podium-sub {
+      margin: 4px 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .podium-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+      min-height: 270px;
+      padding-top: 18px;
+    }
+    .podium-col {
+      flex: 1;
+      max-width: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .podium-team {
+      margin-bottom: 10px;
+      padding: 6px 8px;
+    }
+    .podium-medal { font-size: 32px; line-height: 1; margin-bottom: 4px; }
+    .podium-name { font-size: 16px; font-weight: 800; color: #fff; word-break: break-word; }
+    .podium-score { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .podium-block {
+      width: 100%;
+      border-radius: 14px 14px 6px 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
+      font-size: 38px;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.45);
+      transform-origin: bottom;
+      animation: riseUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .podium-1 .podium-block {
+      height: 170px;
+      background: linear-gradient(180deg, #fde047, #ca8a04);
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.35);
+      animation-delay: 0.4s;
+    }
+    .podium-1 .podium-score { color: var(--gold); }
+    .podium-2 .podium-block {
+      height: 126px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b);
+      animation-delay: 0.2s;
+    }
+    .podium-2 .podium-score { color: var(--silver); }
+    .podium-3 .podium-block {
+      height: 92px;
+      background: linear-gradient(180deg, #fdba74, #c2410c);
+      animation-delay: 0s;
+    }
+    .podium-3 .podium-score { color: var(--bronze); }
+    @keyframes riseUp {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .podium-foot {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .podium-empty {
+      padding: 40px 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
+  <!-- HAI DẢI ẢNH HOẠT ĐỘNG TÌNH NGUYỆN -->
+  <aside class="marquee-rail left" aria-label="Hoạt động tình nguyện">
+    <div class="marquee-track" id="marqueeLeft"></div>
+  </aside>
+  <aside class="marquee-rail right" aria-label="Hoạt động tình nguyện">
+    <div class="marquee-track" id="marqueeRight"></div>
+  </aside>
+
   <div class="wrap">
     <header>
       <div class="brand">
@@ -129,11 +406,26 @@
       <div class="actions">
         <a class="btn" href="/">← Về EcoLens AI</a>
         <a class="btn" id="formLink" href="#" target="_blank" rel="noopener noreferrer">Gửi minh chứng (Form)</a>
+        <button class="btn btn-gold hidden" id="openPodiumBtn" type="button">🏆 Xem lại Top 3</button>
         <button class="btn btn-primary" id="refreshBtn" type="button">↻ Làm mới</button>
       </div>
     </header>
 
     <div id="banner"></div>
+
+    <!-- THANH ĐẾM NGƯỢC 1 THÁNG -->
+    <div class="card countdown-card" id="countdownCard">
+      <div>
+        <div class="cd-title" id="cdTitle">⏳ Đang đồng bộ mùa đua…</div>
+        <div class="cd-sub" id="cdSub">Hết giờ sẽ tự động chốt Top 3 kiểu Kahoot trong 24 giờ và reset mùa mới.</div>
+      </div>
+      <div class="cd-boxes" id="cdBoxes">
+        <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Ngày</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Giờ</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Phút</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Giây</div></div>
+      </div>
+    </div>
 
     <div class="tabs">
       <button class="tab active" id="tabLb" type="button">🏆 Bảng xếp hạng Live</button>
@@ -215,6 +507,18 @@
     </section>
   </div>
 
+  <!-- POPUP TOP 3 KIỂU KAHOOT -->
+  <div id="podiumOverlay" class="podium-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="podiumHeading">
+    <div class="confetti-layer" id="confettiLayer"></div>
+    <div class="podium-modal">
+      <button class="podium-close" id="closePodiumBtn" type="button" aria-label="Đóng">✕</button>
+      <h2 class="podium-heading" id="podiumHeading">🏆 VINH DANH TOP 3 MÙA XANH</h2>
+      <p class="podium-sub" id="podiumSub">Chúc mừng các Chi đoàn dẫn đầu!</p>
+      <div id="podiumContent"></div>
+      <div class="podium-foot" id="podiumFoot">Bảng xếp hạng sẽ mở lại vào ngày mai.</div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -223,8 +527,32 @@
     const FORM_URL = 'https://forms.gle/QgbkNKjDHyDbo2rQ6';
     // ========================================
 
+    // ====== ẢNH HOẠT ĐỘNG TÌNH NGUYỆN (bỏ ảnh vào public/volunteer/) ======
+    const LEFT_PHOTOS = [
+      { src: '/volunteer/left-1.webp', caption: 'Trồng cây xanh' },
+      { src: '/volunteer/left-2.webp', caption: 'Thu gom rác bãi biển' },
+      { src: '/volunteer/left-3.webp', caption: 'Phân loại rác tại nguồn' },
+      { src: '/volunteer/left-4.webp', caption: 'Tái chế sáng tạo' },
+    ];
+    const RIGHT_PHOTOS = [
+      { src: '/volunteer/right-1.webp', caption: 'Chủ nhật xanh' },
+      { src: '/volunteer/right-2.webp', caption: 'Giảm nhựa dùng 1 lần' },
+      { src: '/volunteer/right-3.webp', caption: 'Góc xanh lớp học' },
+      { src: '/volunteer/right-4.webp', caption: 'Đổi pin lấy cây' },
+    ];
+    // =====================================================================
+
     const REFRESH_MS = 20000;
-    let state = { data: null, activeTab: 'lb', filter: 'Chờ duyệt', pin: sessionStorage.getItem('ecolens_teacher_pin') || '' };
+    const isDemoPodium = new URLSearchParams(window.location.search).get('demoPodium') === '1';
+
+    let state = {
+      data: null,
+      activeTab: 'lb',
+      filter: 'Chờ duyệt',
+      pin: sessionStorage.getItem('ecolens_teacher_pin') || '',
+      serverOffsetMs: 0,
+      podiumShownForSeason: null,
+    };
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s)
@@ -234,6 +562,136 @@
       const s = String(u || '').trim();
       return /^https?:\/\//i.test(s) ? s : '';
     };
+
+    // ----- Render 2 dải ảnh cuộn vô tận -----
+    function renderMarquee(containerId, items) {
+      const el = $(containerId);
+      if (!el || !items.length) return;
+      const doubled = items.concat(items);
+      el.innerHTML = doubled.map((it) => `
+        <div class="photo-tile">
+          <img src="${esc(it.src)}" alt="${esc(it.caption)}" loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=&quot;photo-fallback&quot;><span>🌱</span><div>${esc(it.caption)}</div></div>'" />
+          <div class="photo-caption">${esc(it.caption)}</div>
+        </div>
+      `).join('');
+    }
+    renderMarquee('marqueeLeft', LEFT_PHOTOS);
+    renderMarquee('marqueeRight', RIGHT_PHOTOS);
+
+    // ----- Confetti cho Popup Kahoot -----
+    function buildConfetti() {
+      const layer = $('confettiLayer');
+      if (layer.children.length > 0) return;
+      const colors = ['#facc15', '#22c55e', '#4ade80', '#38bdf8', '#fb923c', '#f472b6', '#ffffff'];
+      let html = '';
+      for (let i = 0; i < 42; i++) {
+        const left = (i * 2.4 + (i % 7) * 1.1) % 100;
+        const dur = (3 + (i % 5) * 0.7).toFixed(2);
+        const delay = (-((i % 10) * 0.45)).toFixed(2);
+        const color = colors[i % colors.length];
+        html += `<span class="confetti" style="left:${left}%;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    function openPodium(top3, seasonNumber, podiumEndsIso, isDemo) {
+      buildConfetti();
+      $('podiumHeading').textContent = isDemo
+        ? '🏆 VINH DANH TOP 3 (XEM THỬ)'
+        : `🏆 VINH DANH TOP 3 — MÙA #${seasonNumber}`;
+      $('podiumSub').textContent = isDemo
+        ? 'Bản xem trước hiệu ứng Kahoot khi hết countdown 1 tháng'
+        : 'Bảng xếp hạng đã reset. Chúc mừng 3 Chi đoàn xuất sắc nhất mùa vừa qua!';
+
+      if (!top3 || !top3.length) {
+        $('podiumContent').innerHTML = '<div class="podium-empty">Mùa này chưa có bài được duyệt để xếp hạng Top 3.</div>';
+      } else {
+        const first = top3[0];
+        const second = top3[1];
+        const third = top3[2];
+        const slot = (row, rank, medal) => {
+          if (!row) return '<div class="podium-col"></div>';
+          return `
+            <div class="podium-col podium-${rank}">
+              <div class="podium-team">
+                <div class="podium-medal">${medal}</div>
+                <div class="podium-name">${esc(row.className)}</div>
+                <div class="podium-score">${row.approvedXp} kg CO₂</div>
+              </div>
+              <div class="podium-block">${rank}</div>
+            </div>
+          `;
+        };
+        $('podiumContent').innerHTML = `
+          <div class="podium-stage">
+            ${slot(second, 2, '🥈')}
+            ${slot(first, 1, '🥇')}
+            ${slot(third, 3, '🥉')}
+          </div>
+        `;
+      }
+
+      if (podiumEndsIso && !isDemo) {
+        const end = new Date(podiumEndsIso);
+        $('podiumFoot').textContent = `Hiển thị vinh danh đến ${end.toLocaleString('vi-VN')} trước khi bắt đầu mùa mới.`;
+      } else {
+        $('podiumFoot').textContent = 'Mùa mới sẽ tự động mở lại sau 24 giờ vinh danh.';
+      }
+      $('podiumOverlay').classList.remove('hidden');
+    }
+
+    $('closePodiumBtn').onclick = () => $('podiumOverlay').classList.add('hidden');
+    $('podiumOverlay').onclick = (e) => {
+      if (e.target === $('podiumOverlay')) $('podiumOverlay').classList.add('hidden');
+    };
+    $('openPodiumBtn').onclick = () => {
+      const season = state.data?.meta?.season;
+      if (!season) return;
+      openPodium(state.data.podiumTop3 || [], season.seasonNumber, season.podiumEndsIso, false);
+    };
+
+    // ----- Đồng hồ đếm ngược -----
+    function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+    function updateCountdown() {
+      const season = state.data?.meta?.season;
+      if (!season) return;
+      const nowMs = Date.now() + state.serverOffsetMs;
+      const isPodium = season.phase === 'PODIUM';
+      const targetMs = new Date(isPodium ? season.podiumEndsIso : season.seasonEndIso).getTime();
+      const diff = Math.max(0, targetMs - nowMs);
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      $('cdDays').textContent = pad2(days);
+      $('cdHours').textContent = pad2(hours);
+      $('cdMins').textContent = pad2(mins);
+      $('cdSecs').textContent = pad2(secs);
+
+      const card = $('countdownCard');
+      if (isPodium) {
+        card.classList.add('podium-mode');
+        $('cdTitle').textContent = `🎉 Đang vinh danh Top 3 Mùa #${season.seasonNumber} (24 giờ)`;
+        $('cdSub').textContent = 'Bảng xếp hạng đã reset. Mùa tiếp theo tự động bắt đầu khi hết đếm ngược.';
+      } else {
+        card.classList.remove('podium-mode');
+        $('cdTitle').textContent = `⏳ Mùa đua #${season.seasonNumber} còn lại`;
+        $('cdSub').textContent = `Chu kỳ ${season.seasonDays} ngày · Hết giờ sẽ reset bảng & hiện Top 3 kiểu Kahoot trong ${season.podiumHours} giờ.`;
+      }
+
+      // Hết giờ trên client thì tự gọi API để chuyển pha
+      if (diff === 0 && !updateCountdown._refetching) {
+        updateCountdown._refetching = true;
+        setTimeout(() => {
+          updateCountdown._refetching = false;
+          loadData(true);
+        }, 1200);
+      }
+    }
 
     function showToast(msg, isErr) {
       const el = $('toast');
@@ -283,6 +741,9 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Không đọc được dữ liệu từ Google Sheets.');
         state.data = json;
+        if (json.meta?.season?.serverNowIso) {
+          state.serverOffsetMs = new Date(json.meta.season.serverNowIso).getTime() - Date.now();
+        }
         showBanner('', false);
         renderAll();
       } catch (err) {
@@ -307,8 +768,19 @@
       $('goalFill').style.width = pct + '%';
       $('ruleText').textContent = `Trần tối đa: ${d.meta.maxWeeklyXp} kg CO₂/lớp/tuần · Huy hiệu: Đồng ≥ ${d.meta.tiers.BRONZE} · Bạc ≥ ${d.meta.tiers.SILVER} · Vàng ≥ ${d.meta.tiers.GOLD}. Chỉ bài được thầy cô duyệt mới cộng vào XP chính thức.`;
 
+      const season = d.meta.season;
+      const isPodium = season && season.phase === 'PODIUM';
+      $('openPodiumBtn').classList.toggle('hidden', !isPodium);
+
+      if (isPodium && state.podiumShownForSeason !== season.seasonNumber) {
+        state.podiumShownForSeason = season.seasonNumber;
+        openPodium(d.podiumTop3 || [], season.seasonNumber, season.podiumEndsIso, false);
+      }
+
       if (!d.leaderboard.length) {
-        $('lbBody').innerHTML = '<tr><td colspan="6" class="muted">Chưa có bài nộp nào từ Google Form.</td></tr>';
+        $('lbBody').innerHTML = isPodium
+          ? '<tr><td colspan="6" class="muted">🎉 Mùa vừa rồi đã khép lại và bảng xếp hạng đã reset! Mùa mới sẽ bắt đầu khi hết 24 giờ vinh danh.</td></tr>'
+          : '<tr><td colspan="6" class="muted">Chưa có bài nộp nào trong mùa này từ Google Form.</td></tr>';
       } else {
         $('lbBody').innerHTML = d.leaderboard.map((row, idx) => `
           <tr>
@@ -322,6 +794,7 @@
         `).join('');
       }
 
+      updateCountdown();
       renderReviewAuth();
       renderReviewList();
     }
@@ -463,9 +936,18 @@
     });
 
     loadData(false);
+    setInterval(updateCountdown, 1000);
     setInterval(() => {
       if (state.activeTab === 'lb') loadData(true);
     }, REFRESH_MS);
+
+    if (isDemoPodium) {
+      openPodium([
+        { className: '10/12', approvedXp: 42.5 },
+        { className: '11/3', approvedXp: 36.0 },
+        { className: '12/1', approvedXp: 28.5 },
+      ], 1, null, true);
+    }
   </script>
 </body>
 </html>
