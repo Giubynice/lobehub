@@ -46,7 +46,7 @@ const ChatConversation = memo(() => {
   const { enableLocalPathReference, handleLocalPaths } = useLocalPathReference(agentId, topicId);
 
   const content = (
-    <Flexbox flex={1} height={'100%'} style={{ minWidth: 0 }}>
+    <Flexbox className="ecolens-chat-bg" flex={1} height={'100%'} style={{ minWidth: 0 }}>
       <TooltipGroup>
         <ConversationArea />
       </TooltipGroup>
