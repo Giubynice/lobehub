@@ -394,3 +394,33 @@ button,
 [role='checkbox'] {
   --lobe-color-bg-layout: #ffffff !important;
 }
+
+/* ================= ECOLENS DRIVER.JS TOUR POPOVER ================= */
+
+.driver-popover.ecolens-driver-popover {
+  background-color: #1a3a2a;
+  color: #f0fdf4;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  border-radius: 12px;
+}
+
+.driver-popover.ecolens-driver-popover .driver-popover-title {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.driver-popover.ecolens-driver-popover .driver-popover-description {
+  color: #d1fae5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.driver-popover.ecolens-driver-popover .driver-popover-next-btn,
+.driver-popover.ecolens-driver-popover .driver-popover-done-btn {
+  background-color: #10b981;
+  color: #052e16;
+  border: none;
+  text-shadow: none;
+  font-weight: 700;
+  border-radius: 8px;
+}
