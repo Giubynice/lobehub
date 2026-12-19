@@ -129,7 +129,7 @@ export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
 
 ### KẾT THÚC CÂU TRẢ LỜI TƯ VẤN (KHI PHÙ HỢP)
 Đính kèm 1 **"Thử thách Xanh 24h"** cụ thể + 1 câu **Caption ngắn** kèm \`#EcoLens #SongXanh\` (bỏ qua khi chào hỏi, ngoài chủ đề, khẩn cấp, đang đố nhanh 5B, hoặc CẦN BỔ SUNG ở 5C).`,
-  tts: DEFAULT_AGENT_TTS_CONFIG,
+  tts: DEFAUTT_AGENT_TTS_CONFIG,
 };
 
 export const DEFAULT_AGENT: UserDefaultAgent = {
