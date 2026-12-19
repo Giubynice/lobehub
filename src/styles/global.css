@@ -310,13 +310,13 @@ html[data-theme='dark'] body {
   background-image:
     radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.22) 0px, transparent 55%),
     radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.24) 0px, transparent 55%),
-    url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nOTYnIGhlaWdodD0nOTYnIHZpZXdCb3g9JzAgMCA5NiA5NicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyMzNGQzOTknIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2Utb3BhY2l0eT0nMC4xJz48cGF0aCBkPSdNMjIgNjQgQzYyIDQwLCA0OCAyNCwgNjggMjQgQzY4IDQ0LCA1MiA2NCwgMjIgNjQgWicvPjxwYXRoIGQ9J00yMiA2NCBMNTYgMzQnLz48cGF0aCBkPSdNMzYgNTIgTDQ0IDU0Jy8+PHBhdGggZD0nTTQ1IDQzIEw0NCAzNScvPjxwYXRoIGQ9J003NCA4MiBDNjIgNzUsIDU3IDYxLCA2MiA0OSBDNzQgNTQsIDgxIDY4LCA3NCA4MiBaJy8+PHBhdGggZD0nTTc0IDgyIEw2NSA1NycvPjwvZz48L3N2Zz4=") !important;
+    url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nOTYnIGhlaWdodD0nOTYnIHZpZXdCb3g9JzAgMCA5NiA5NicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyMzNGQzOTknIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2Utb3BhY2l0eT0nMC4xJz48cGF0aCBkPSdNMjIgNjQgQzIyIDQwLCA0OCAyNCwgNjggMjQgQzY4IDQ0LCA1MiA2NCwgMjIgNjQgWicvPjxwYXRoIGQ9J00yMiA2NCBMNTYgMzQnLz48cGF0aCBkPSdNMzYgNTIgTDQ0IDU0Jy8+PHBhdGggZD0nTTQ1IDQzIEw0NCAzNScvPjxwYXRoIGQ9J003NCA4MiBDNjIgNzUsIDU3IDYxLCA2MiA0OSBDNzQgNTQsIDgxIDY4LCA3NCA4MiBaJy8+PHBhdGggZD0nTTc0IDgyIEw2NSA1NycvPjwvZz48L3N2Zz4=") !important;
   background-attachment: fixed !important;
 }
 
 /* Ảnh nền trang chủ EcoLens (dark mode) - đặt ảnh tại public/eco-bg.png */
 html[data-theme='dark'] .lobe-scroll-area__viewport:has([data-testid='home-main']) {
-  background-color: #031912 !important;
+  background-color: transparent !important;
   background-image: url('/eco-bg.png') !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
